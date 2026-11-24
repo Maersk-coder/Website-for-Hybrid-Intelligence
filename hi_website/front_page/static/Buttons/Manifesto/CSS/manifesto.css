@@ -1,6 +1,8 @@
 /* MANIFESTO PAGES: the look shared by the three pages in the Manifesto menu
    (The Hybrid Intelligence Manifesto, ECON Manifesto, Education Manifesto).
-   The background, the page heading and the "share" box come from General/CSS/button_page.css. */
+   The background, the page heading and the "share" box come from General/CSS/button_page.css.
+   The Tools & Frameworks pages use these text styles too (with <body class="manifesto-page ...">),
+   plus their own extras in Buttons/Tools/CSS/tools.css. */
 
 .manifesto-content { padding: 72px 0 120px; }
 

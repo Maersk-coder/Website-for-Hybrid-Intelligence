@@ -1,0 +1,217 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>4P Framework · Hybrid Intelligence</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'General/CSS/base.css' %}">
+  <link rel="stylesheet" href="{% static 'General/CSS/buttons.css' %}">
+  <link rel="stylesheet" href="{% static 'General/CSS/header.css' %}">
+  <link rel="stylesheet" href="{% static 'General/CSS/phone_menu.css' %}">
+  <link rel="stylesheet" href="{% static 'General/CSS/section_lines.css' %}">
+  <link rel="stylesheet" href="{% static 'General/CSS/button_page.css' %}">
+  <link rel="stylesheet" href="{% static 'Page 4/CSS/final_section.css' %}">
+  <link rel="stylesheet" href="{% static 'Page 4/CSS/coauthors_popup.css' %}">
+  <!-- The text styles shared with the Manifesto pages, then the extras for the Tools & Frameworks pages -->
+  <link rel="stylesheet" href="{% static 'Buttons/Manifesto/CSS/manifesto.css' %}">
+  <link rel="stylesheet" href="{% static 'Buttons/Tools/CSS/tools.css' %}">
+</head>
+<body class="manifesto-page tools-page button-page">
+
+  <!-- Background (decoration only): Page 1's faint rippling lines, the same as on the other button pages -->
+  <section class="page-background" aria-hidden="true">
+    <canvas class="section-lines" data-around=".page-lines-center" data-ring-size="0.9"></canvas>
+    <div class="page-lines-center"></div>
+  </section>
+
+  {% include 'header.html' %}
+
+  <main>
+    <!-- The heading (shared look for button pages) -->
+    <header class="page-intro">
+      <div class="intro-frame" aria-hidden="true">
+        <span class="intro-line across top"></span><span class="intro-line across bottom"></span>
+        <span class="intro-line down left"></span><span class="intro-line down right"></span>
+        <span class="intro-node tl"></span><span class="intro-node tr"></span>
+        <span class="intro-node bl"></span><span class="intro-node br"></span>
+      </div>
+      <div class="container intro-inner">
+        <p class="intro-eyebrow">Tools &amp; Frameworks · 4P Framework</p>
+        <h1>Beyond the <span class="intro-highlight">GenAI hype</span></h1>
+        <p class="intro-lead">The 4P Hybrid Intelligence Maturity Framework helps organizations navigate GenAI
+          transformation across four connected dimensions: Projects, Platform, Policies and People.</p>
+        <dl class="intro-facts">
+          <div><dt>Dimensions</dt><dd data-count="4">4</dd></div>
+          <div><dt>Organizations assessed</dt><dd data-count="31">31</dd></div>
+        </dl>
+      </div>
+    </header>
+
+    <div class="container manifesto-content manifesto-layout">
+
+      <!-- Left: the Contents guide. Each link jumps to its part below (#...). -->
+      <nav class="page-contents" aria-label="Contents">
+        <h2>Contents</h2>
+        <ul>
+          <li><a href="#future-of-work">Navigating the future of work</a></li>
+          <li><a href="#off-the-shelf">Why “off-the-shelf” AI isn’t a strategy</a></li>
+          <li><a href="#four-dimensions">The 4P maturity framework</a></li>
+          <li><a href="#people">The “People” dimension</a></li>
+          <li><a href="#dilemmas">Solving real-world dilemmas</a></li>
+          <li><a href="#organizations">Who has used it</a></li>
+        </ul>
+      </nav>
+
+      <article>
+        <section class="m-section" id="future-of-work">
+          <p class="m-label">Beyond the GenAI hype</p>
+          <h2>Navigating the future of work</h2>
+          <p>The rapid rise of generative AI presents unprecedented opportunities, but integrating these technologies
+            effectively requires far more than technological readiness. To support organizations in navigating GenAI
+            transformations, we introduce the 4P Hybrid Intelligence (HI) Maturity Framework.</p>
+          <p>Grounded in organizational learning and human-centred AI, the model emphasizes that true value is created
+            through human–AI co-innovation. We define Hybrid Intelligence as a continuous process of innovation aimed
+            at enhancing employee value creation through increasingly synergetic human–AI interaction.</p>
+          <p class="m-quote">Every HI project should increase the organization’s willingness and capacity to catalyze
+            further transformation.</p>
+        </section>
+
+        <!-- The paper: its front page, a link to it on IOS Press, and the citation -->
+        <aside class="paper-box">
+          <span class="share-node tl" aria-hidden="true"></span><span class="share-node tr" aria-hidden="true"></span>
+          <span class="share-node bl" aria-hidden="true"></span><span class="share-node br" aria-hidden="true"></span>
+          <img class="paper-cover" src="{% get_media_prefix %}tools/fourp_cover.png"
+               alt="First page of the paper A 4P Hybrid Intelligent Development and Organisational Change Framework" loading="lazy">
+          <div>
+            <p class="m-label">The paper</p>
+            <h2>A 4P Hybrid Intelligent Development and Organisational Change Framework</h2>
+            <div class="paper-buttons">
+              <a href="https://ebooks.iospress.nl/doi/10.3233/FAIA250687" class="btn btn-dark" target="_blank" rel="noopener">Read it on IOS Press</a>
+              <a href="https://ebooks.iospress.nl/doi/10.3233/FAIA250687" class="btn-arrow" target="_blank" rel="noopener" aria-label="Read it on IOS Press">&rarr;</a>
+            </div>
+            <details class="paper-citation">
+              <summary>Suggested citation</summary>
+              <p>Sherson, J., Rafner, J. F., Tudoran, A. A., Holm, A. B., &amp; Marler, J. (2025). A 4P hybrid
+                intelligent development and organizational change framework. Working paper, Center for Hybrid
+                Intelligence, Aarhus University.</p>
+            </details>
+          </div>
+        </aside>
+
+        <section class="m-section" id="off-the-shelf">
+          <p class="m-label">Strategy</p>
+          <h2>Why “off-the-shelf” AI isn’t a strategy</h2>
+          <p>As AI evolves across multiple waves of value creation, organizations must develop the capacity to adapt
+            continuously, rather than relying on single-shot change management. Soon, off-the-shelf GenAI agents and
+            tools will become commoditized, ubiquitous and of low intrinsic value.</p>
+          <p>Relying only on these tools will therefore not give any single organization a competitive advantage. To
+            thrive, organizations must pursue continuous innovation alongside efficiency gains.</p>
+          <figure class="m-figure">
+            <img src="{% get_media_prefix %}tools/fourp_levels.png" loading="lazy"
+                 alt="Table of the 4P maturity levels 0 to 3 across the Projects, Platform, Policies and People dimensions">
+            <figcaption>The 4P Framework: maturity levels across the four dimensions.</figcaption>
+          </figure>
+        </section>
+
+        <section class="m-section" id="four-dimensions">
+          <p class="m-label">The framework</p>
+          <h2>The 4P Hybrid Intelligence Maturity Framework</h2>
+          <p>To help organizations assess their technical readiness and human capacity for AI transformation, the 4P
+            Framework measures organizational maturity along four connected axes:</p>
+          <div class="m-cards">
+            <div class="m-card"><p class="m-label">P1</p><h3>Projects</h3><p>AI implementation efforts and
+              business process integration.</p></div>
+            <div class="m-card"><p class="m-label">P2</p><h3>Platform</h3><p>Technical capabilities, infrastructure
+              and tools.</p></div>
+            <div class="m-card"><p class="m-label">P3</p><h3>Policies</h3><p>Strategic alignment, vision and
+              governance.</p></div>
+            <div class="m-card"><p class="m-label">P4</p><h3>People</h3><p>Employee mindset, culture and
+              skills.</p></div>
+          </div>
+          <p>By looking at maturity across these four dimensions, organizations can plan concrete initiatives towards
+            more competitiveness, resilience and organizational capacity.</p>
+        </section>
+
+        <section class="m-section" id="people">
+          <p class="m-label">The core of Hybrid Intelligence</p>
+          <h2>The “People” dimension</h2>
+          <p>The four dimensions are not of equal weight. Transformation success hinges on People.</p>
+          <p>We make a radical claim: GenAI development should not mainly be about the choice of technology. Instead,
+            organizations should commit to a single outcome measure: the <strong>sense of partnership</strong> between
+            the customer or employee and the organization. Fostering partnership between humans and AI systems is a
+            means to an end: a stronger bond between people and the organization, which drives trust, retention and
+            innovation.</p>
+          <p>We measure HI readiness and willingness through this sense of partnership, supported by three
+            sub-dimensions:</p>
+          <ol class="m-points">
+            <li><span><strong>Psychological safety</strong></span></li>
+            <li><span><strong>AI self-efficacy</strong></span></li>
+            <li><span><strong>A growth mindset</strong></span></li>
+          </ol>
+          <figure class="m-figure">
+            <img src="{% get_media_prefix %}tools/fourp_dimensions.png" loading="lazy"
+                 alt="Diagram of the 4P framework: People at the center, connected to Projects, Platform and Policies">
+            <figcaption>People at the centre of the four dimensions.</figcaption>
+          </figure>
+        </section>
+
+        <section class="m-section" id="dilemmas">
+          <p class="m-label">In practice</p>
+          <h2>Solving real-world implementation dilemmas</h2>
+          <p>Organizations face many deployment and design dilemmas, such as top-down governance versus citizen
+            development, or innovation versus efficiency. The 4P framework offers a roadmap through them, based on
+            maturity levels.</p>
+          <p class="m-quote">Should an organization launch a lightweight chatbot without logging, or invest in a fully
+            integrated, feedback-enabled solution built into its internal systems?</p>
+          <div class="m-cards">
+            <div class="m-card"><h3>The lightweight approach</h3><p>A fast, iterative chatbot supports employee
+              co-creation. Best for organizations with a clear HI vision (Policy level 2–3) and a workforce with a
+              strong HI mindset (People level 2–3).</p></div>
+            <div class="m-card"><h3>The integrated approach</h3><p>A polished, built-in solution may fit better when
+              Policy is still forming (level 1) and People maturity is low (level 1). There, a polished experience is
+              needed to build trust and adoption.</p></div>
+          </div>
+        </section>
+
+        <section class="m-section" id="organizations">
+          <p class="m-label">Who has used it</p>
+          <h2>These organizations have already done a 4P assessment</h2>
+          <p>Join a growing network building responsible, human-centric AI.</p>
+          <ul class="name-tags">
+            <li>SMV</li><li>Edora</li><li>ILVA</li><li>Gensam</li><li>JN Data</li><li>hoej.dk</li><li>Pakhus 77</li>
+            <li>Grænn</li><li>Energinet</li><li>Bestseller</li><li>Flemming Nørgård Anlæg</li><li>Okholm Studio</li>
+            <li>Drip Drop</li><li>AGF</li><li>Care-Call</li><li>CSM</li><li>Sikker Afgift</li><li>Bohnsen Invest</li>
+            <li>Content Ad Libitum</li><li>Aarhus Kommune</li><li>Justitsministeriet</li><li>JUAL</li>
+            <li>Gejst Studio</li><li>Global Gravity</li><li>Ramboll</li><li>Jørgensen Engineering</li><li>Terma</li>
+            <li>Cabka</li><li>Innovation Living</li><li>Kvadrat</li><li>LEGO</li>
+          </ul>
+          <p>Read the full paper to dive deeper into the 4P Hybrid Intelligence Maturity Framework, and how we are
+            shaping responsible, human-centric AI collaboration.</p>
+        </section>
+      </article>
+    </div>
+
+    <div class="container">
+      {% include 'buttons/tools/tools_series.html' with here='4p' %}
+    </div>
+  </main>
+
+  {% include 'footer.html' %}
+
+  <script src="{% static 'General/JS/header_transparent.js' %}"></script>
+  <script src="{% static 'General/JS/header_hide.js' %}"></script>
+  <script src="{% static 'General/JS/phone_menu.js' %}"></script>
+  <script src="{% static 'Page 4/JS/coauthors_list.js' %}"></script>
+  <script src="{% static 'Page 4/JS/coauthors_popup.js' %}"></script>
+  <script src="{% static 'Page 1 (main)/JS - Animations/settings.js' %}"></script>
+  <script src="{% static 'Page 1 (main)/JS - Animations/background_lines.js' %}"></script>
+  <script src="{% static 'General/JS/section_lines.js' %}"></script>
+  <script src="{% static 'General/JS/count_up.js' %}"></script>
+  <!-- Marks the part you are reading in the Contents guide (shared with the Manifesto pages) -->
+  <script src="{% static 'Buttons/Manifesto/JS/manifesto_contents.js' %}"></script>
+</body>
+</html>

@@ -1,3 +1,5 @@
+from urllib.parse import urlparse   # splits a link into parts, e.g. the website name
+
 from django.db import models
 
 class Signature(models.Model):
@@ -163,3 +165,75 @@ class UseCaseSubmission(models.Model):
 
     def __str__(self):
         return f"{self.title} ({self.organisation})"
+
+
+class EnvironmentalTool(models.Model):
+    """ One tool in the GenAI Environmental Toolbox (Tools & Frameworks → Environmental toolbox):
+        something that measures the energy use or CO₂ of AI. The page can filter them by kind and by who it's for. """
+    KINDS = [                                        # the four kinds of tool: (stored in the database, shown on the page)
+        ('code', 'Code libraries and trackers'),
+        ('board', 'Leaderboards'),
+        ('calc', 'Web calculators'),
+        ('method', 'Methods, frameworks and algorithms'),
+    ]
+    PHASES = [('training', 'Training'), ('inference', 'Inference'), ('both', 'Training and inference')]
+    PUBLICATIONS = [('peer', 'Peer-reviewed'), ('workshop', 'Workshop paper'), ('preprint', 'Preprint or report')]
+    AUDIENCES = [('res', 'Researchers'), ('gen', 'Practitioners & organizations'), ('dev', 'Developers & IT')]
+
+    name = models.CharField(max_length=200)
+    kind = models.CharField(max_length=10, choices=KINDS)
+    year = models.CharField(max_length=20, blank=True)            # text, because some have none
+    made_by = models.CharField(max_length=300, blank=True)
+    for_whom = models.CharField(max_length=300, blank=True)       # e.g. "Developers, researchers"
+    audiences = models.CharField(max_length=50, blank=True)       # for the filter: codes from AUDIENCES with spaces, e.g. "dev res"
+    measures = models.CharField(max_length=300, blank=True)       # e.g. "Power consumption, CO₂ estimate"
+    phase = models.CharField(max_length=10, choices=PHASES)
+    description = models.TextField()
+    strength = models.TextField(blank=True)
+    weakness = models.TextField(blank=True)
+    note = models.TextField(blank=True)
+    url = models.URLField(max_length=500)
+    publication = models.CharField(max_length=10, choices=PUBLICATIONS, blank=True)   # blank = no publication
+    publication_venue = models.CharField(max_length=200, blank=True)                 # e.g. "NeurIPS 2025"
+    order = models.PositiveIntegerField(default=0)
+
+    class Meta:
+        ordering = ['order']
+
+    def __str__(self):
+        return self.name
+
+    def link_label(self):
+        """ The text on the tool's button, which depends on its kind """
+        return {'code': 'Open tool', 'board': 'Open leaderboard', 'calc': 'Open calculator'}.get(self.kind, 'Read the paper')
+
+    def website(self):
+        """ Just the website's name from the link, e.g. "codecarbon.io" (shown under the button) """
+        return urlparse(self.url).netloc.removeprefix('www.')
+
+
+class ToolboxDocument(models.Model):
+    """ A guideline or policy document, or a piece of further reading, on the Environmental toolbox page. """
+    KINDS = [('guideline', 'Guidelines and policy'), ('reading', 'Further reading')]
+    PUBLISHERS = [('gov', 'Government'), ('ind', 'Independent')]
+
+    title = models.CharField(max_length=400)
+    kind = models.CharField(max_length=10, choices=KINDS)
+    year = models.CharField(max_length=20, blank=True)
+    made_by = models.CharField(max_length=300, blank=True)
+    publisher = models.CharField(max_length=5, choices=PUBLISHERS, blank=True)   # guidelines only
+    document_type = models.CharField(max_length=100, blank=True)                 # e.g. "Legal framework", "Survey"
+    for_whom = models.CharField(max_length=300, blank=True)
+    description = models.TextField()
+    note = models.CharField(max_length=200, blank=True)                          # e.g. "Not open access."
+    url = models.URLField(max_length=500)
+    order = models.PositiveIntegerField(default=0)
+
+    class Meta:
+        ordering = ['order']
+
+    def __str__(self):
+        return self.title
+
+    def website(self):
+        return urlparse(self.url).netloc.removeprefix('www.')

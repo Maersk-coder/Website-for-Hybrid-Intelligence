@@ -1,0 +1,227 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GenAI Environmental Toolbox · Hybrid Intelligence</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'General/CSS/base.css' %}">
+  <link rel="stylesheet" href="{% static 'General/CSS/buttons.css' %}">
+  <link rel="stylesheet" href="{% static 'General/CSS/header.css' %}">
+  <link rel="stylesheet" href="{% static 'General/CSS/phone_menu.css' %}">
+  <link rel="stylesheet" href="{% static 'General/CSS/section_lines.css' %}">
+  <link rel="stylesheet" href="{% static 'General/CSS/button_page.css' %}">
+  <link rel="stylesheet" href="{% static 'Page 4/CSS/final_section.css' %}">
+  <link rel="stylesheet" href="{% static 'Page 4/CSS/coauthors_popup.css' %}">
+  <!-- The text styles shared with the Manifesto pages, then the extras for the Tools & Frameworks pages -->
+  <link rel="stylesheet" href="{% static 'Buttons/Manifesto/CSS/manifesto.css' %}">
+  <link rel="stylesheet" href="{% static 'Buttons/Tools/CSS/tools.css' %}">
+</head>
+<body class="manifesto-page tools-page button-page">
+
+  <!-- Background (decoration only): Page 1's faint rippling lines, the same as on the other button pages -->
+  <section class="page-background" aria-hidden="true">
+    <canvas class="section-lines" data-around=".page-lines-center" data-ring-size="0.9"></canvas>
+    <div class="page-lines-center"></div>
+  </section>
+
+  {% include 'header.html' %}
+
+  <main>
+    <!-- The heading (shared look for button pages) -->
+    <header class="page-intro">
+      <div class="intro-frame" aria-hidden="true">
+        <span class="intro-line across top"></span><span class="intro-line across bottom"></span>
+        <span class="intro-line down left"></span><span class="intro-line down right"></span>
+        <span class="intro-node tl"></span><span class="intro-node tr"></span>
+        <span class="intro-node bl"></span><span class="intro-node br"></span>
+      </div>
+      <div class="container intro-inner">
+        <p class="intro-eyebrow">Tools &amp; Frameworks · The GenAI Environmental Toolbox</p>
+        <h1>Every prompt has <span class="intro-highlight">a price</span></h1>
+        <p class="intro-lead">Energy, carbon and water: tools for tracking the environmental cost of generative AI, from
+          code libraries and leaderboards to web calculators and research methods. Pick the right one for your
+          needs.</p>
+        <!-- The numbers come from environmental_toolbox() in views.py (the database) -->
+        <dl class="intro-facts">
+          <div><dt>Tools</dt><dd data-count="{{ tool_count }}">{{ tool_count }}</dd></div>
+          <div><dt>Guidelines &amp; policy</dt><dd data-count="{{ guidelines|length }}">{{ guidelines|length }}</dd></div>
+          <div><dt>Further reading</dt><dd data-count="{{ readings|length }}">{{ readings|length }}</dd></div>
+        </dl>
+      </div>
+    </header>
+
+    <div class="container manifesto-content manifesto-layout">
+
+      <!-- Left: the Contents guide. Each link jumps to its part below (#...). -->
+      <nav class="page-contents" aria-label="Contents">
+        <h2>Contents</h2>
+        <ul>
+          <li><a href="#tool-list">Find the right tool</a></li>
+          <li><a href="#guidelines">Guidelines and policy</a></li>
+          <li><a href="#further-reading">Further reading</a></li>
+          <li><a href="#about">About the toolbox</a></li>
+        </ul>
+      </nav>
+
+      <article>
+        <section class="m-section" id="tool-list">
+          <p class="m-label">Find the right tool</p>
+          <h2>Browse all {{ tool_count }} tools</h2>
+          <p>Choose who you are and what kind of tool you want, and the list narrows to match. The two rows of buttons
+            work together.</p>
+
+          <!-- The filter buttons. Each adds ?type=... or ?for=... to the address (and keeps the other one),
+               and environmental_toolbox() in views.py shows only the matching tools. -->
+          <div class="tool-filters">
+            <p>I am</p>
+            <div>
+              <a href="?{% if chosen_type %}type={{ chosen_type }}{% endif %}#tool-list" class="intro-tag {% if not chosen_for %}is-active{% endif %}">Anyone</a>
+              {% for f in for_filters %}
+                <a href="?for={{ f.code }}{% if chosen_type %}&amp;type={{ chosen_type }}{% endif %}#tool-list"
+                   class="intro-tag {% if chosen_for == f.code %}is-active{% endif %}">{{ f.label }} <span>{{ f.count }}</span></a>
+              {% endfor %}
+            </div>
+            <p>I want</p>
+            <div>
+              <a href="?{% if chosen_for %}for={{ chosen_for }}{% endif %}#tool-list" class="intro-tag {% if not chosen_type %}is-active{% endif %}">All kinds</a>
+              {% for f in type_filters %}
+                <a href="?type={{ f.code }}{% if chosen_for %}&amp;for={{ chosen_for }}{% endif %}#tool-list"
+                   class="intro-tag {% if chosen_type == f.code %}is-active{% endif %}">{{ f.label }} <span>{{ f.count }}</span></a>
+              {% endfor %}
+            </div>
+          </div>
+          <p class="tools-shown">{{ shown_count }} of {{ tool_count }} tools shown</p>
+
+          <!-- regroup = put the tools in groups by their kind (the list is already sorted by kind, via "order") -->
+          {% regroup tools by get_kind_display as tool_groups %}
+          {% for group in tool_groups %}
+            <h3 class="tool-group">{{ group.grouper }}</h3>
+            <ul class="tool-list">
+              {% for tool in group.list %}
+                <li class="tool-card">
+                  <h4>{{ tool.name }}</h4>
+                  <p class="tool-by">{% if tool.made_by %}By {{ tool.made_by }}{% endif %}{% if tool.year %} · {{ tool.year }}{% endif %}</p>
+                  {% if tool.publication %}
+                    <!-- For preprints and reports the venue already says which, e.g. "Report · EPFL 2020" -->
+                    <span class="tool-badge">{% if tool.publication == 'preprint' and tool.publication_venue %}{{ tool.publication_venue }}{% else %}{{ tool.get_publication_display }}{% if tool.publication_venue %} · {{ tool.publication_venue }}{% endif %}{% endif %}</span>
+                  {% endif %}
+                  <p>{{ tool.description }}</p>
+                  <dl class="tool-facts">
+                    <dt>For</dt><dd>{{ tool.for_whom }}</dd>
+                    <dt>Measures</dt><dd>{{ tool.measures }}</dd>
+                    <dt>Phase</dt><dd>{{ tool.get_phase_display }}</dd>
+                  </dl>
+                  {% if tool.strength or tool.weakness or tool.note %}
+                    <ul class="tool-notes">
+                      {% if tool.strength %}<li><b>+</b>{{ tool.strength }}</li>{% endif %}
+                      {% if tool.weakness %}<li><b>−</b>{{ tool.weakness }}</li>{% endif %}
+                      {% if tool.note %}<li><b>!</b>{{ tool.note }}</li>{% endif %}
+                    </ul>
+                  {% endif %}
+                  <p class="tool-link"><a href="{{ tool.url }}" target="_blank" rel="noopener">{{ tool.link_label }}</a>
+                    <span>{{ tool.website }}</span></p>
+                </li>
+              {% endfor %}
+            </ul>
+          {% empty %}
+            <p>No tools match both choices. Try “Anyone” or “All kinds”.
+              {% if not tool_count %}(Or load them first with:  python manage.py import_environmental_toolbox){% endif %}</p>
+          {% endfor %}
+        </section>
+
+        <section class="m-section" id="guidelines">
+          <p class="m-label">Guidelines and policy</p>
+          <h2>Laws, standards and recommendations</h2>
+          <p>From governments, intergovernmental bodies and independent groups. Useful when your organization sets its
+            own AI policy.</p>
+          <ul class="doc-list">
+            {% for document in guidelines %}
+              <li>
+                <p class="m-label">{{ document.get_publisher_display }}{% if document.year %} · {{ document.year }}{% endif %}</p>
+                <h4>{{ document.title }}</h4>
+                <p class="tool-by">{{ document.made_by }}{% if document.document_type %} · {{ document.document_type }}{% endif %}</p>
+                <p>{{ document.description }}</p>
+                <p class="tool-link"><a href="{{ document.url }}" target="_blank" rel="noopener">Open document</a>
+                  <span>{{ document.website }}{% if document.note %} · {{ document.note }}{% endif %}</span></p>
+              </li>
+            {% endfor %}
+          </ul>
+        </section>
+
+        <section class="m-section" id="further-reading">
+          <p class="m-label">Further reading</p>
+          <h2>Data centres, AI policy and energy</h2>
+          <ul class="doc-list">
+            {% for document in readings %}
+              <li>
+                <p class="m-label">{{ document.document_type }}{% if document.year %} · {{ document.year }}{% endif %}</p>
+                <h4>{{ document.title }}</h4>
+                <p class="tool-by">{{ document.made_by }}</p>
+                <p>{{ document.description }}</p>
+                <p class="tool-link"><a href="{{ document.url }}" target="_blank" rel="noopener">Read</a>
+                  <span>{{ document.website }}</span></p>
+              </li>
+            {% endfor %}
+          </ul>
+        </section>
+
+        <section class="m-section" id="about">
+          <p class="m-label">About the toolbox</p>
+          <h2>Who made it</h2>
+          <p>Developed by Janet Rafner and Carina Gibat (2026) and maintained by the Center for Hybrid Intelligence at
+            Aarhus University and the University of Southern Denmark. Funded by Aarhus University iClimate, the
+            Carlsberg Foundation and Erasmus+.</p>
+          <details class="paper-citation">
+            <summary>How to cite</summary>
+            <p>Janet Rafner and Carina Gibat. 2026. Every Prompt Has a Price: A Toolbox for Tracking the Environmental
+              Cost of GenAI Use. In Extended Abstracts of the 2026 CHI Conference on Human Factors in Computing Systems
+              (CHI EA ’26). ACM, New York, NY, USA, Article 264, 1–5.</p>
+          </details>
+          <p><a href="https://doi.org/10.1145/3772363.3799058" class="m-link" target="_blank" rel="noopener">Read the paper &rarr;</a></p>
+        </section>
+      </article>
+    </div>
+
+    <div class="container">
+      <!-- Know a tool we're missing? The same box as "Share your research" (General/CSS/button_page.css) -->
+      <aside class="share-box">
+        <span class="share-node tl" aria-hidden="true"></span><span class="share-node tr" aria-hidden="true"></span>
+        <span class="share-node bl" aria-hidden="true"></span><span class="share-node br" aria-hidden="true"></span>
+        <div class="share-left">
+          <p class="intro-eyebrow">Help us improve the toolbox</p>
+          <h2>Know a tool <span class="share-highlight">we should include?</span></h2>
+          <div class="share-buttons">
+            <a href="mailto:{{ contact_email }}?subject=Environmental%20toolbox%20feedback" class="btn btn-dark">Give feedback</a>
+            <a href="mailto:{{ contact_email }}?subject=Environmental%20toolbox%20feedback" class="btn-arrow" aria-label="Give feedback">&rarr;</a>
+          </div>
+        </div>
+        <div class="share-right">
+          <p>Tell us whether the toolbox helped, which tool you used and what you missed. If you know of a tool we
+            should include, or are developing one yourself, we would like to hear about it.</p>
+          <p class="share-contact">Email: <a href="mailto:{{ contact_email }}">{{ contact_email }}</a></p>
+        </div>
+      </aside>
+
+      {% include 'buttons/tools/tools_series.html' with here='environment' %}
+    </div>
+  </main>
+
+  {% include 'footer.html' %}
+
+  <script src="{% static 'General/JS/header_transparent.js' %}"></script>
+  <script src="{% static 'General/JS/header_hide.js' %}"></script>
+  <script src="{% static 'General/JS/phone_menu.js' %}"></script>
+  <script src="{% static 'Page 4/JS/coauthors_list.js' %}"></script>
+  <script src="{% static 'Page 4/JS/coauthors_popup.js' %}"></script>
+  <script src="{% static 'Page 1 (main)/JS - Animations/settings.js' %}"></script>
+  <script src="{% static 'Page 1 (main)/JS - Animations/background_lines.js' %}"></script>
+  <script src="{% static 'General/JS/section_lines.js' %}"></script>
+  <script src="{% static 'General/JS/count_up.js' %}"></script>
+  <!-- Marks the part you are reading in the Contents guide (shared with the Manifesto pages) -->
+  <script src="{% static 'Buttons/Manifesto/JS/manifesto_contents.js' %}"></script>
+</body>
+</html>

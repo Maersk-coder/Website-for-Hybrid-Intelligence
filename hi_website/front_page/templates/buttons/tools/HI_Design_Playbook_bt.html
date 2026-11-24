@@ -1,0 +1,443 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HI Design Playbook · Hybrid Intelligence</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'General/CSS/base.css' %}">
+  <link rel="stylesheet" href="{% static 'General/CSS/buttons.css' %}">
+  <link rel="stylesheet" href="{% static 'General/CSS/header.css' %}">
+  <link rel="stylesheet" href="{% static 'General/CSS/phone_menu.css' %}">
+  <link rel="stylesheet" href="{% static 'General/CSS/section_lines.css' %}">
+  <link rel="stylesheet" href="{% static 'General/CSS/button_page.css' %}">
+  <link rel="stylesheet" href="{% static 'Page 4/CSS/final_section.css' %}">
+  <link rel="stylesheet" href="{% static 'Page 4/CSS/coauthors_popup.css' %}">
+  <!-- The text styles shared with the Manifesto pages, then the extras for the Tools & Frameworks pages -->
+  <link rel="stylesheet" href="{% static 'Buttons/Manifesto/CSS/manifesto.css' %}">
+  <link rel="stylesheet" href="{% static 'Buttons/Tools/CSS/tools.css' %}">
+</head>
+<body class="manifesto-page tools-page button-page">
+
+  <!-- Background (decoration only): Page 1's faint rippling lines, the same as on the other button pages -->
+  <section class="page-background" aria-hidden="true">
+    <canvas class="section-lines" data-around=".page-lines-center" data-ring-size="0.9"></canvas>
+    <div class="page-lines-center"></div>
+  </section>
+
+  {% include 'header.html' %}
+
+  <main>
+    <!-- The heading (shared look for button pages) -->
+    <header class="page-intro">
+      <div class="intro-frame" aria-hidden="true">
+        <span class="intro-line across top"></span><span class="intro-line across bottom"></span>
+        <span class="intro-line down left"></span><span class="intro-line down right"></span>
+        <span class="intro-node tl"></span><span class="intro-node tr"></span>
+        <span class="intro-node bl"></span><span class="intro-node br"></span>
+      </div>
+      <div class="container intro-inner">
+        <p class="intro-eyebrow">Tools &amp; Frameworks · HI Design Playbook</p>
+        <h1>Interfaces where the human <span class="intro-highlight">learns more</span> than the system</h1>
+        <p class="intro-lead">The HI Design Playbook turns a decade of human-centred AI research into ten design patterns
+          for interfaces that grow professional expertise, instead of draining it.</p>
+        <dl class="intro-facts">
+          <div><dt>Design patterns</dt><dd data-count="10">10</dd></div>
+          <div><dt>Organizations</dt><dd data-count="22">22</dd></div>
+          <div><dt>Working prototypes</dt><dd data-count="13">13</dd></div>
+        </dl>
+      </div>
+    </header>
+
+    <div class="container manifesto-content manifesto-layout">
+
+      <!-- Left: the Contents guide. Each link jumps to its part below (#...). -->
+      <nav class="page-contents" aria-label="Contents">
+        <h2>Contents</h2>
+        <ul>
+          <li><a href="#ten-patterns">The ten design patterns</a></li>
+          <li><a href="#workflow-to-prototype">From workflow to prototype</a></li>
+          <li><a href="#why">Why we built the Playbook</a></li>
+          <li><a href="#cases">Case studies: DeepMind and JUAL</a></li>
+          <li><a href="#complexity">Two jobs for Hybrid Intelligence</a></li>
+          <li><a href="#demos">Prototype demos</a></li>
+          <li><a href="#research">Research behind the Playbook</a></li>
+        </ul>
+      </nav>
+
+      <article>
+        <section class="m-section" id="ten-patterns">
+          <p class="m-label">The Playbook at a glance</p>
+          <h2>The ten design patterns</h2>
+          <p>AI-first systems often optimize for short-term automation while draining the professional expertise, trust
+            and differentiation that took years to build. The Playbook starts from that problem, with a shared vision:
+            interfaces that grow expertise and create a lasting advantage over AI-first approaches.</p>
+          <p>It is the work of the HI Manifesto consortium: about 75 researchers and senior practitioners across AI,
+            design, cognitive science, psychology, learning sciences, creativity and organizational science. Within six
+            weeks, together with 22 practitioner organizations, their method produced the ten patterns below and
+            thirteen working prototypes.</p>
+          <figure class="m-figure">
+            <img src="{% get_media_prefix %}tools/playbook_overview.png" loading="lazy"
+                 alt="The Hybrid Intelligence Design Playbook project: the problem, the vision, who is involved, the method and the ten patterns">
+            <figcaption>The ten Hybrid Intelligence design patterns are listed along the bottom.</figcaption>
+          </figure>
+
+          <h3>Explore the ten patterns</h3>
+          <p>Click a pattern to see what it asks of an interface.</p>
+          <!-- Each pattern is a <details>: click it and it opens, + becomes ×. Look: Buttons/Tools/CSS/tools.css -->
+          <ol class="patterns">
+            <li><details class="pattern">
+              <summary><span class="pattern-number">01</span>
+                <span><span class="pattern-name">Contextual Prediction-Judgment Complementarity</span><span class="pattern-theme">Allocation &amp; future framing</span></span></summary>
+              <div class="pattern-body">
+                <p class="m-quote">“AI predicts. Humans judge.”</p>
+                <p>Design human-AI systems by systematically identifying prediction opportunities, preserving essential human judgments, and refining the allocation with domain experts in context.</p>
+                <div class="m-cards">
+                  <div class="m-card"><p class="m-label">The problem</p><p>AI systems increasingly absorb both prediction and judgment tasks, often without considering how expertise, responsibility, information and context are distributed across a workflow. The result can be deskilling, opaque decisions and misplaced accountability.</p></div>
+                  <div class="m-card"><p class="m-label">The HI move</p><p>There is no fixed division of labor. Workflows are decomposed into prediction, judgment, coordination and execution, and each part goes to the actor best placed to contribute, weighing information, expertise, accountability, reversibility, risk and time pressure.</p></div>
+                </div>
+                <p class="m-label">What it looks like in an interface</p>
+                <ul class="name-tags"><li>Prediction | Judgment columns</li><li>Decision justification box</li><li>"Why might this prediction fail?"</li><li>Responsibility map</li></ul>
+                <p><strong>In practice:</strong> The ED interface only advances once the clinician has recorded their own reasoning and made a judgment, such as ordering an ECG or escalating triage.</p>
+              </div>
+            </details></li>
+            <li><details class="pattern">
+              <summary><span class="pattern-number">02</span>
+                <span><span class="pattern-name">Long-Term Professional Grounding</span><span class="pattern-theme">Allocation &amp; future framing</span></span></summary>
+              <div class="pattern-body">
+                <p class="m-quote">“Design the future before designing the interface.”</p>
+                <p>Use a desirable long-term professional future as a co-design artifact that creates psychological safety, motivates expert participation, and guides the search for near-term Hybrid Intelligence design opportunities.</p>
+                <div class="m-cards">
+                  <div class="m-card"><p class="m-label">The problem</p><p>Domain experts often hold back from AI co-creation because they fear the system will deskill, displace or devalue their profession, so projects get only superficial expert input. Interface design also tends to stop at short-term productivity.</p></div>
+                  <div class="m-card"><p class="m-label">The HI move</p><p>Before designing the interface, co-construct a concrete, desirable vision of how the profession, organization and society could benefit. Then use it as a design lens: does this feature move us toward that future and strengthen professional capability?</p></div>
+                </div>
+                <p class="m-label">What it looks like in an interface</p>
+                <ul class="name-tags"><li>Future workflow storyboard</li><li>Professional impact canvas</li><li>Human capability roadmap</li><li>Future role explorer</li></ul>
+                <p><strong>In practice:</strong> MentaBot started as "build an AI therapist". The HI vision became a system that accelerates therapist expertise, supports patients between sessions, and eventually scaffolds therapists during live sessions.</p>
+              </div>
+            </details></li>
+            <li><details class="pattern">
+              <summary><span class="pattern-number">03</span>
+                <span><span class="pattern-name">Frictional AI &amp; Cognitive Load Calibration</span><span class="pattern-theme">Engagement, visibility &amp; learning</span></span></summary>
+              <div class="pattern-body">
+                <p class="m-quote">“Convenience is not always better.”</p>
+                <p>Deliberately calibrate cognitive effort by introducing or removing friction so that AI assistance enhances productivity without undermining human learning, expertise, judgment, or agency.</p>
+                <div class="m-cards">
+                  <div class="m-card"><p class="m-label">The problem</p><p>Optimizing for speed and convenience invites cognitive offloading, weakens skill development and can turn people into passive consumers of AI output, with risks of complacency and out-of-the-loop failures.</p></div>
+                  <div class="m-card"><p class="m-label">The HI move</p><p>Friction is a design resource, not a usability bug. Support expands or contracts with the user's expertise and learning goals. The question is not "how do we make this easier?" but "how much effort sustains long-term capability?"</p></div>
+                </div>
+                <p class="m-label">What it looks like in an interface</p>
+                <ul class="name-tags"><li>Human prediction before AI reveal</li><li>Delayed reveal of recommendation</li><li>Expertise-based fading</li><li>Manual mode intervals</li></ul>
+                <p><strong>In practice:</strong> Systematic added a mandatory clinician free-text input after realizing that without it "they won't learn."</p>
+              </div>
+            </details></li>
+            <li><details class="pattern">
+              <summary><span class="pattern-number">04</span>
+                <span><span class="pattern-name">Seamful Interaction Design</span><span class="pattern-theme">Engagement, visibility &amp; learning</span></span></summary>
+              <div class="pattern-body">
+                <p class="m-quote">“Make the seams visible.”</p>
+                <p>Expose uncertainty, assumptions, limitations, and handoff points so that humans can understand, challenge, and meaningfully participate in the collaborative process rather than simply consume AI outputs.</p>
+                <div class="m-cards">
+                  <div class="m-card"><p class="m-label">The problem</p><p>Seamless AI outputs look complete and authoritative while their assumptions, uncertainty and handoffs stay hidden. People lose situational awareness, overestimate the system and find it harder to spot errors.</p></div>
+                  <div class="m-card"><p class="m-label">The HI move</p><p>Deliberately reveal where human and machine contributions meet: what the AI knows and does not know, which assumptions it makes, what information is missing, and what remains a human responsibility.</p></div>
+                </div>
+                <p class="m-label">What it looks like in an interface</p>
+                <ul class="name-tags"><li>Assumption cards</li><li>"What this depends on" panel</li><li>Missing information warnings</li><li>Challenge and override workflow</li></ul>
+                <p><strong>In practice:</strong> Guidelines are split between known and hypothesized diagnoses, "so the doctor will know what we know and what are our hypotheses."</p>
+              </div>
+            </details></li>
+            <li><details class="pattern">
+              <summary><span class="pattern-number">05</span>
+                <span><span class="pattern-name">Metacognitive Reflection &amp; Feedback</span><span class="pattern-theme">Engagement, visibility &amp; learning</span></span></summary>
+              <div class="pattern-body">
+                <p class="m-quote">“Every interaction is a learning opportunity.”</p>
+                <p>Turn interaction histories into opportunities for reflection, calibration, and expertise development so that humans continuously improve not only what they decide, but how they think and learn.</p>
+                <div class="m-cards">
+                  <div class="m-card"><p class="m-label">The problem</p><p>Most AI systems end the interaction once a decision is made, so people get little help understanding their own reasoning. Judgment stays uncalibrated while dependence on AI grows.</p></div>
+                  <div class="m-card"><p class="m-label">The HI move</p><p>Treat interaction histories as resources for human development, not logs. Help people see what they decided and why, what happened next, which assumptions held, and where expertise is growing or blind spots remain.</p></div>
+                </div>
+                <p class="m-label">What it looks like in an interface</p>
+                <ul class="name-tags"><li>Outcome feedback loops</li><li>Confidence calibration graph</li><li>Decision journal</li><li>"What would you do differently?"</li></ul>
+                <p><strong>In practice:</strong> A closing Outcomes &amp; Learnings view compares AI and clinician judgments step by step, building a "when was I right versus the AI" record.</p>
+              </div>
+            </details></li>
+            <li><details class="pattern">
+              <summary><span class="pattern-number">06</span>
+                <span><span class="pattern-name">Problem &amp; Solution Space Exploration</span><span class="pattern-theme">Exploration &amp; knowledge</span></span></summary>
+              <div class="pattern-body">
+                <p class="m-quote">“Expand the search.”</p>
+                <p>Expand the problem space, explore the solution space, leverage historical precedent, and understand causal consequences before committing to a decision.</p>
+                <div class="m-cards">
+                  <div class="m-card"><p class="m-label">The problem</p><p>AI speeds convergence on the first plausible answer, so alternative framings, minority perspectives, historical lessons and downstream consequences get skipped exactly where exploration matters most.</p></div>
+                  <div class="m-card"><p class="m-label">The HI move</p><p>Before optimizing an answer, explore the landscape. AI systematically widens both the problem space and the solution space: alternative interpretations, diverse pathways, outside-view evidence from similar cases, and likely causal consequences.</p></div>
+                </div>
+                <p class="m-label">What it looks like in an interface</p>
+                <ul class="name-tags"><li>"Generate the strongest opposing explanation"</li><li>Alternative solution gallery</li><li>Reference-class dashboard</li><li>"What happens if we choose this?"</li></ul>
+                <p><strong>Example interaction:</strong> Facing declining sales, the system lays out four plausible explanations, shows that distribution was the main cause in 63% of comparable cases, and simulates the long-term effects of the options before the team commits.</p>
+              </div>
+            </details></li>
+            <li><details class="pattern">
+              <summary><span class="pattern-number">07</span>
+                <span><span class="pattern-name">Judgment &amp; Preference Explicitation</span><span class="pattern-theme">Exploration &amp; knowledge</span></span></summary>
+              <div class="pattern-body">
+                <p class="m-quote">“Capture the why, not just the choice.”</p>
+                <p>Transform tacit judgments, preferences, rationales, exceptions, and evolving intentions into explicit, reusable knowledge that supports AI alignment, shared understanding, human reflection, and long-term expertise development.</p>
+                <div class="m-cards">
+                  <div class="m-card"><p class="m-label">The problem</p><p>Much expertise stays tacit: professionals make exceptions and reject recommendations without saying why. That knowledge stays out of reach for both AI and colleagues, and chances for reflection and alignment are lost.</p></div>
+                  <div class="m-card"><p class="m-label">The HI move</p><p>Treat judgments, rationales, disagreements and exceptions as first-class interaction artifacts. They serve two purposes: alignment with AI and collaborators, and reflection on how your own expertise evolves.</p></div>
+                </div>
+                <p class="m-label">What it looks like in an interface</p>
+                <ul class="name-tags"><li>"Why did you reject the recommendation?"</li><li>Context annotation panel</li><li>Learned constraints dashboard</li><li>Preference evolution timeline</li></ul>
+                <p><strong>In practice:</strong> Every JUAL reviewer decision and comment is stored and retrieved for later cases by item number or order type, so a correction carries its context with it.</p>
+              </div>
+            </details></li>
+            <li><details class="pattern">
+              <summary><span class="pattern-number">08</span>
+                <span><span class="pattern-name">Human Expertise Amplification</span><span class="pattern-theme">Scaling expertise &amp; structure</span></span></summary>
+              <div class="pattern-body">
+                <p class="m-quote">“Scale expertise, not automation.”</p>
+                <p>Use AI to scale the reach and impact of scarce human expertise while keeping humans meaningfully inside the value-creation process.</p>
+                <div class="m-cards">
+                  <div class="m-card"><p class="m-label">The problem</p><p>AI-first systems treat expertise as a bottleneck and push humans out to fallback and QA roles. Yet many services depend on scarce human capabilities such as clinical judgment, empathy, taste, coaching and trust-building.</p></div>
+                  <div class="m-card"><p class="m-label">The HI move</p><p>Identify the scarce human capability, digitalize everything around it (prediction, triage, retrieval, drafting), and design touchpoints where one expert shapes many interactions while still learning and holding responsibility.</p></div>
+                </div>
+                <p class="m-label">What it looks like in an interface</p>
+                <ul class="name-tags"><li>Multi-case supervision dashboard</li><li>"Cases needing expert judgment"</li><li>AI options, human final curation</li><li>Human-polish queue</li></ul>
+                <p><strong>In practice:</strong> One JUAL manager turned his working knowledge of 109 item numbers into reusable system context.</p>
+              </div>
+            </details></li>
+            <li><details class="pattern">
+              <summary><span class="pattern-number">09</span>
+                <span><span class="pattern-name">Adaptive Process Scaffolding</span><span class="pattern-theme">Scaling expertise &amp; structure</span></span></summary>
+              <div class="pattern-body">
+                <p class="m-quote">“Break it down together.”</p>
+                <p>Help humans and AI jointly clarify goals, decompose complex problems, structure workflows, and dynamically share agency throughout the problem-solving process.</p>
+                <div class="m-cards">
+                  <div class="m-card"><p class="m-label">The problem</p><p>Most AI generates complete answers, so users evaluate outcomes instead of taking part in the reasoning. Complex, ambiguous problems need explicit goal clarification, decomposition and coordination between human and AI.</p></div>
+                  <div class="m-card"><p class="m-label">The HI move</p><p>Before solving a problem, structure the process. AI scaffolds how humans and AI clarify goals, make constraints explicit, decompose tasks, and hand initiative back and forth as new information emerges.</p></div>
+                </div>
+                <p class="m-label">What it looks like in an interface</p>
+                <ul class="name-tags"><li>"What are you ultimately trying to achieve?"</li><li>Task decomposition tree</li><li>Initiative slider (Human to AI)</li><li>Process map with ownership labels</li></ul>
+                <p><strong>Example interaction:</strong> Asked to reduce customer churn, the system proposes four areas and an investigation plan with seven sub-goals, then asks whether to analyze usage automatically or review the segmentation logic together.</p>
+              </div>
+            </details></li>
+            <li><details class="pattern">
+              <summary><span class="pattern-number">10</span>
+                <span><span class="pattern-name">Adaptive Trust Architecture</span><span class="pattern-theme">Trust &amp; coordination</span></span></summary>
+              <div class="pattern-body">
+                <p class="m-quote">“Trust must be designed, not assumed.”</p>
+                <p>Continuously calibrate trust, reliance, responsibility, and authority across people, teams, AI agents, and workflows, so that control and confidence stay aligned with competence and context.</p>
+                <div class="m-cards">
+                  <div class="m-card"><p class="m-label">The problem</p><p>Trust is usually treated as a property of a single human-AI interaction, but real collaboration depends on how trust, responsibility and reliance are distributed across a whole socio-technical system of actors and handovers.</p></div>
+                  <div class="m-card"><p class="m-label">The HI move</p><p>Trust should not be fixed. Reliance and responsibility adapt to changing expertise, uncertainty, task complexity and collaboration structures, with explicit handovers and escalation when confidence drops.</p></div>
+                </div>
+                <p class="m-label">What it looks like in an interface</p>
+                <ul class="name-tags"><li>Reliability history panel</li><li>Shared action plan with owners</li><li>Handover checklist</li><li>Escalation recommendation</li></ul>
+                <p><strong>Example interaction:</strong> The AI reports it has handled 94% of similar cases on its own and asks whether to proceed or show the recommendation first. After approval, responsibility passes to the operations team, with escalation if confidence falls.</p>
+              </div>
+            </details></li>
+          </ol>
+          <p class="m-small">The ten patterns are version 1; a version 2 is already underway.</p>
+        </section>
+
+        <!-- The paper (an early draft): its front page and a link to the PDF on hi-infinity.ai -->
+        <aside class="paper-box">
+          <span class="share-node tl" aria-hidden="true"></span><span class="share-node tr" aria-hidden="true"></span>
+          <span class="share-node bl" aria-hidden="true"></span><span class="share-node br" aria-hidden="true"></span>
+          <img class="paper-cover" src="{% get_media_prefix %}tools/playbook_cover.png"
+               alt="First page of The HI Design Playbook preprint" loading="lazy">
+          <div>
+            <p class="m-label">The manuscript · early draft</p>
+            <h2>The HI Design Playbook: Operationalizing a Decade of Human-Centered AI into Interfaces Where the Human
+              Learns More Than the System</h2>
+            <p>86 contributors across 15 institutions, led by Jacob Sherson, Center for Hybrid Intelligence.</p>
+            <div class="paper-buttons">
+              <a href="https://hi-infinity.ai/wp-content/uploads/2026/09/HI_Design_Playbook_manuscript_DRAFT.pdf"
+                 class="btn btn-dark" target="_blank" rel="noopener">Read the preprint</a>
+              <a href="https://hi-infinity.ai/wp-content/uploads/2026/09/HI_Design_Playbook_manuscript_DRAFT.pdf"
+                 class="btn-arrow" target="_blank" rel="noopener" aria-label="Read the preprint">&rarr;</a>
+            </div>
+          </div>
+        </aside>
+
+        <section class="m-section" id="workflow-to-prototype">
+          <p class="m-label">The method</p>
+          <h2>From workflow to prototype</h2>
+          <p>The patterns are not applied to a blank screen. Teams follow a fixed series of prompts, a workshop format run
+            about fifty times before: keep the workflow’s steps, separate prediction from judgment inside each one, then
+            put them back together as one human–AI workflow.</p>
+          <ol class="m-points">
+            <li><span><strong>Choose a workflow.</strong> An extended workflow, not an isolated task, with its
+              organizational context.</span></li>
+            <li><span><strong>Break it down</strong> into the five to ten steps the work really consists of, using
+              <a href="{% url 'ferc' %}" class="m-link">FERC</a>.</span></li>
+            <li><span><strong>Separate prediction and judgment.</strong> For each step: what can the AI predict, and what
+              must a human judge?</span></li>
+            <li><span><strong>Apply the patterns.</strong> Turn that table into interface ideas, guided by the ten
+              patterns.</span></li>
+            <li><span><strong>Prototype.</strong> Vibe-code a demo, then narrow it to the smallest slice that works with
+              a live AI.</span></li>
+            <li><span><strong>Test.</strong> In a two-minute live demo, teams must point to the parts of the interface
+              where the domain expert learns.</span></li>
+          </ol>
+          <div class="m-callout">
+            <p class="m-label">The demo criterion</p>
+            <p>Business relevance is not enough. Every prototype has to show where, in the interface, the domain expert
+              learns. Tested on 8 June 2026 with 38 participants from 22 organizations: thirteen working prototypes came
+              out of the day.</p>
+          </div>
+          <figure class="m-figure">
+            <img src="{% get_media_prefix %}tools/playbook_participants.png" loading="lazy"
+                 alt="Organisations that took part in the June 2026 playbook test">
+            <figcaption>The organizations that took part in the June 2026 test.</figcaption>
+          </figure>
+        </section>
+
+        <section class="m-section" id="why">
+          <p class="m-label">Why we built the Playbook</p>
+          <h2>The problem was the interface, not the doctor</h2>
+          <p>In a 2025 study, a diagnostic AI (AMIE) got the right diagnosis in its top ten for 59.1% of 302 real
+            emergency cases. Doctors on their own scored 33.6%, and doctors helped by the AI scored only 51.7%: worse
+            than the AI alone. This has become a standard argument for full automation: if the human makes the output
+            worse, remove the human.</p>
+          <ul class="bars" aria-label="Top-10 accuracy on 302 emergency cases">
+            <li><span class="bar-name">AI only</span><span class="bar-track"><span class="bar-fill" style="--value: 59.1%"></span></span><span class="bar-value">59.1%</span></li>
+            <li><span class="bar-name">AI + doctors</span><span class="bar-track"><span class="bar-fill" style="--value: 51.7%"></span></span><span class="bar-value">51.7%</span></li>
+            <li><span class="bar-name">Doctors only</span><span class="bar-track"><span class="bar-fill" style="--value: 33.6%"></span></span><span class="bar-value">33.6%</span></li>
+          </ul>
+          <p>But look at what was tested. The “assistance” was a one-shot consultation, with no onboarding or training.
+            The study didn’t compare AI with Hybrid Intelligence. It compared AI with AI plus an unprepared human at the
+            end. For each failure the authors named, a decade of research already has a tested answer. None of it was in
+            the interface.</p>
+          <div class="m-cards">
+            <div class="m-card"><p class="m-label">01</p><h3>Anchoring</h3><p>A fluent answer appeared before the
+              doctor recorded their own view.</p></div>
+            <div class="m-card"><p class="m-label">02</p><h3>Miscalibrated trust</h3><p>Uncertainty, assumptions and
+              limits stayed hidden.</p></div>
+            <div class="m-card"><p class="m-label">03</p><h3>No skill-building</h3><p>No training, and no feedback for
+              the doctors on their own reasoning.</p></div>
+          </div>
+          <p class="m-quote">Build systems where the human learns more from the interaction than the system does.</p>
+        </section>
+
+        <section class="m-section" id="cases">
+          <p class="m-label">Two flagships, two jobs</p>
+          <h2>Case studies: DeepMind and JUAL</h2>
+          <div class="m-cards">
+            <div class="m-card"><p class="m-label">Flagship 01 · Complex work</p><h3>An emergency-department
+              interface</h3><p>Built by Systematic. The doctor records their own reasoning before the AI speaks
+              (judgment before prediction), known and suspected diagnoses are kept apart, and each case ends by
+              comparing the AI’s and the doctor’s judgments, building a record of who was right when.</p></div>
+            <div class="m-card"><p class="m-label">Flagship 02 · Standardized work</p><h3>A quality-assurance agent,
+              trained by its users</h3><p>At JUAL, a Danish manufacturer, reviewers confirm or reject each finding
+              beside the original documents, and every decision is stored for later cases. The team calls it an
+              “inexperienced colleague” they are training. Starting as Hybrid Intelligence gets to automation sooner,
+              with fewer errors at the source.</p>
+              <a href="https://hi-infinity.ai/wp-content/uploads/2026/11/jual-peter-hi-ferc-en.mp4" target="_blank" rel="noopener">Watch JUAL’s walkthrough</a></div>
+          </div>
+          <figure class="m-figure">
+            <img src="{% get_media_prefix %}tools/playbook_ed_vs.png" loading="lazy"
+                 alt="ED diagnosis: the techno-optimist conclusion versus Hybrid Intelligence">
+            <figcaption>ED diagnosis: techno-optimism versus Hybrid Intelligence (Systematic HI pilot).</figcaption>
+          </figure>
+          <figure class="m-figure">
+            <img src="{% get_media_prefix %}tools/playbook_jual.png" loading="lazy"
+                 alt="JUAL frame-line order QA: a simple automatable task, and why to start as Hybrid Intelligence">
+            <figcaption>JUAL: why start as Hybrid Intelligence.</figcaption>
+          </figure>
+          <p>Read together, the two are one argument: the capacity that careful automation frees up is exactly what pays
+            for the judgment work that careful interface design protects.</p>
+        </section>
+
+        <section class="m-section" id="complexity">
+          <p class="m-label">The organizational complexity landscape</p>
+          <h2>Two jobs for Hybrid Intelligence</h2>
+          <p>Work can be mapped by two questions: how certain is it how a task is done, and how much agreement is there
+            about what should be done? That gives four zones. The line between them moves: whenever tacit knowledge is
+            written down and made checkable, yesterday’s judgment becomes tomorrow’s rule.</p>
+          <div class="m-cards">
+            <div class="m-card"><p class="m-label">Simple</p><h3>Stable, repeatable</h3><p>AI: excellent today. Human
+              role: implementation and checking. E.g. invoices, restocking.</p></div>
+            <div class="m-card"><p class="m-label">Complicated</p><h3>Solvable with expertise</h3><p>AI: strong. Human
+              role: expert oversight and exceptions. E.g. forecasting, fraud detection.</p></div>
+            <div class="m-card"><p class="m-label">Complex</p><h3>Depends on context</h3><p>AI: support. Human role:
+              permanent judgment. E.g. market entry, restructuring.</p></div>
+            <div class="m-card"><p class="m-label">Chaotic</p><h3>Contested and fast-changing</h3><p>AI: framing support
+              only. Human role: leadership, ethics, crisis judgment.</p></div>
+          </div>
+          <figure class="m-figure">
+            <img src="{% get_media_prefix %}tools/playbook_complexity.png" loading="lazy"
+                 alt="Two jobs for hybrid intelligence on the organizational complexity landscape">
+            <figcaption>After Stacey (1996) and Snowden &amp; Boone (2007).</figcaption>
+          </figure>
+          <p>Most AI strategy failures apply one zone’s logic to the other: autonomous agents pushed into judgment work
+            they cannot check, or human review rituals kept around checks a machine now does better.</p>
+        </section>
+
+        <section class="m-section" id="demos">
+          <p class="m-label">See it in action</p>
+          <h2>Prototype demos</h2>
+          <p>Thirteen practitioner teams built working interfaces in a single five-hour sprint. Each video opens in a new
+            tab.</p>
+          <div class="m-cards">
+            <div class="m-card"><p class="m-label">Systematic · Health</p><h3>HI differential diagnosis</h3><p>Supports
+              emergency doctors while keeping their reasoning and judgment central.</p>
+              <a href="https://hi-infinity.ai/wp-content/uploads/2026/09/systemati-HI-Differential-diagnosis-20260618_113158-Meeting-Recording.mp4" target="_blank" rel="noopener">Watch video</a></div>
+            <div class="m-card"><p class="m-label">Xboarding.ai · Knowledge</p><h3>From offboarding to smarter
+              onboarding</h3><p>Turns departing employees’ knowledge into structured onboarding with reflective
+              quizzes.</p>
+              <a href="https://hi-infinity.ai/wp-content/uploads/2026/09/HI_XBoarding_DEMO.mp4" target="_blank" rel="noopener">Watch video</a></div>
+            <div class="m-card"><p class="m-label">Knowit · Services</p><h3>Co-create complex offers with AI</h3><p>The
+              AI ranks options while people calibrate the reasoning and make the final decisions.</p>
+              <a href="https://hi-infinity.ai/wp-content/uploads/2026/09/HI-Case-OfferGenerator-Long.mp4" target="_blank" rel="noopener">Watch video</a></div>
+            <div class="m-card"><p class="m-label">Involved · Leadership</p><h3>Turn team signals into human-led
+              action</h3><p>Helps leaders interpret employee signals and act, with human judgment at every critical
+              step.</p></div>
+            <div class="m-card"><p class="m-label">Innovation Living · Retail</p><h3>Sleeper Sofa Guide</h3><p>An AI
+              guide matches customers with a sofa, while staff review, tune and improve its advice.</p>
+              <a href="https://hi-infinity.ai/wp-content/uploads/2026/09/sleeper_sofa_guide_v1-1080p.mp4" target="_blank" rel="noopener">Watch video</a></div>
+            <div class="m-card"><p class="m-label">JUAL · Manufacturing</p><h3>Quality-assurance agent</h3><p>From
+              JUAL’s agent to FERC and the ten design patterns (in English or Danish).</p>
+              <a href="https://hi-infinity.ai/wp-content/uploads/2026/11/jual-peter-hi-ferc-en.mp4" target="_blank" rel="noopener">Watch video</a></div>
+            <div class="m-card"><p class="m-label">Center for Hybrid Intelligence</p><h3>Quantum Career Chatbot</h3>
+              <p>Helps users explore career paths and challenge assumptions, without taking over the decision.</p></div>
+            <div class="m-card"><p class="m-label">Center for Hybrid Intelligence</p><h3>Quantum Strategy Chatbot</h3>
+              <p>A co-pilot for comparing quantum strategies and seeing policy problems from several angles.</p>
+              <a href="https://hi-infinity.ai/wp-content/uploads/2026/09/HI-workflow-QSC-2-Chloe.mp4" target="_blank" rel="noopener">Watch video</a></div>
+          </div>
+        </section>
+
+        <section class="m-section" id="research">
+          <p class="m-label">The research behind it</p>
+          <h2>Research behind the Playbook</h2>
+          <p>Within the HI Manifesto series, this paper carries the interface level’s burden of proof: that
+            complementarity can be built, that the patterns can be applied correctly, and that this can be measured
+            rather than assumed.</p>
+          <p><a href="{% url 'manifesto' %}" class="m-link">Read the HI Manifesto &rarr;</a></p>
+        </section>
+      </article>
+    </div>
+
+    <div class="container">
+      {% include 'buttons/tools/tools_series.html' with here='playbook' %}
+    </div>
+  </main>
+
+  {% include 'footer.html' %}
+
+  <script src="{% static 'General/JS/header_transparent.js' %}"></script>
+  <script src="{% static 'General/JS/header_hide.js' %}"></script>
+  <script src="{% static 'General/JS/phone_menu.js' %}"></script>
+  <script src="{% static 'Page 4/JS/coauthors_list.js' %}"></script>
+  <script src="{% static 'Page 4/JS/coauthors_popup.js' %}"></script>
+  <script src="{% static 'Page 1 (main)/JS - Animations/settings.js' %}"></script>
+  <script src="{% static 'Page 1 (main)/JS - Animations/background_lines.js' %}"></script>
+  <script src="{% static 'General/JS/section_lines.js' %}"></script>
+  <script src="{% static 'General/JS/count_up.js' %}"></script>
+  <!-- Marks the part you are reading in the Contents guide (shared with the Manifesto pages) -->
+  <script src="{% static 'Buttons/Manifesto/JS/manifesto_contents.js' %}"></script>
+</body>
+</html>

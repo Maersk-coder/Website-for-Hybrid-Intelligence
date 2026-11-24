@@ -1,0 +1,330 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GenAI Stack · Hybrid Intelligence</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'General/CSS/base.css' %}">
+  <link rel="stylesheet" href="{% static 'General/CSS/buttons.css' %}">
+  <link rel="stylesheet" href="{% static 'General/CSS/header.css' %}">
+  <link rel="stylesheet" href="{% static 'General/CSS/phone_menu.css' %}">
+  <link rel="stylesheet" href="{% static 'General/CSS/section_lines.css' %}">
+  <link rel="stylesheet" href="{% static 'General/CSS/button_page.css' %}">
+  <link rel="stylesheet" href="{% static 'Page 4/CSS/final_section.css' %}">
+  <link rel="stylesheet" href="{% static 'Page 4/CSS/coauthors_popup.css' %}">
+  <!-- The text styles shared with the Manifesto pages, then the extras for the Tools & Frameworks pages -->
+  <link rel="stylesheet" href="{% static 'Buttons/Manifesto/CSS/manifesto.css' %}">
+  <link rel="stylesheet" href="{% static 'Buttons/Tools/CSS/tools.css' %}">
+</head>
+<body class="manifesto-page tools-page button-page">
+
+  <!-- Background (decoration only): Page 1's faint rippling lines, the same as on the other button pages -->
+  <section class="page-background" aria-hidden="true">
+    <canvas class="section-lines" data-around=".page-lines-center" data-ring-size="0.9"></canvas>
+    <div class="page-lines-center"></div>
+  </section>
+
+  {% include 'header.html' %}
+
+  <main>
+    <!-- The heading (shared look for button pages) -->
+    <header class="page-intro">
+      <div class="intro-frame" aria-hidden="true">
+        <span class="intro-line across top"></span><span class="intro-line across bottom"></span>
+        <span class="intro-line down left"></span><span class="intro-line down right"></span>
+        <span class="intro-node tl"></span><span class="intro-node tr"></span>
+        <span class="intro-node bl"></span><span class="intro-node br"></span>
+      </div>
+      <div class="container intro-inner">
+        <p class="intro-eyebrow">Tools &amp; Frameworks · GenAI Stack</p>
+        <h1>An open and <span class="intro-highlight">sovereign</span> foundation for generative AI</h1>
+        <p class="intro-lead">The GenAI Stack helps organizations move from scattered AI experiments to a shared
+          foundation for working with AI: technically, organizationally and strategically.</p>
+        <dl class="intro-facts">
+          <div><dt>Open-source parts</dt><dd data-count="3">3</dd></div>
+          <div><dt>Pilots running</dt><dd data-count="3">3</dd></div>
+          <div><dt>Per-user licences</dt><dd data-count="0">0</dd></div>
+        </dl>
+        <ul class="intro-tags">
+          <li class="intro-tags-label">Built on</li>
+          <li><span class="intro-tag">Open WebUI</span></li>
+          <li><span class="intro-tag">LiteLLM</span></li>
+          <li><span class="intro-tag">Langfuse</span></li>
+        </ul>
+      </div>
+    </header>
+
+    <div class="container manifesto-content manifesto-layout">
+
+      <!-- Left: the Contents guide. Each link jumps to its part below (#...). -->
+      <nav class="page-contents" aria-label="Contents">
+        <h2>Contents</h2>
+        <ul>
+          <li><a href="#shared-infrastructure">From scattered tools to shared infrastructure</a></li>
+          <li><a href="#why-not-chatgpt">Why not just ChatGPT, Claude or Gemini?</a></li>
+          <li><a href="#what-is-it">What is the GenAI Stack?</a></li>
+          <li><a href="#more-than-a-chat">More than a chat</a></li>
+          <li><a href="#principles">Sovereignty, climate and reuse</a></li>
+          <li><a href="#cloud-on-prem">Cloud and on-prem</a></li>
+          <li><a href="#getting-started">Small to start</a></li>
+          <li><a href="#roadmap">How the initiative develops</a></li>
+          <li><a href="#take-part">Three ways to take part</a></li>
+        </ul>
+      </nav>
+
+      <article>
+        <section class="m-section" id="shared-infrastructure">
+          <p class="m-label">Why set up the GenAI Stack</p>
+          <h2>From scattered AI tools to shared infrastructure</h2>
+          <p>Generative AI is becoming part of everyday work, but adoption is often fragmented. Employees use different
+            tools and models, while organizations have little view of how AI is used, what it costs, and where data
+            goes.</p>
+          <p>The GenAI Stack provides a shared, open foundation for generative AI across the organization. It brings
+            access to many models, governance, monitoring and integrations into one flexible setup. Instead of locking
+            an organization into one provider or per-user licences, it lets you choose models and infrastructure per
+            task, while keeping an overview of access, usage and cost.</p>
+          <figure class="m-figure">
+            <img src="{% get_media_prefix %}tools/genai_why.png" loading="lazy"
+                 alt="Why set up the GenAI Stack: one open foundation for model access, governance, cost control and digital sovereignty">
+            <figcaption>One open foundation for model access, governance, cost control and digital sovereignty.</figcaption>
+          </figure>
+          <h3>What the stack gives you</h3>
+          <div class="m-cards">
+            <div class="m-card"><p class="m-label">01 · Control</p><h3>Control &amp; sovereignty</h3><p>Keep control
+              over your infrastructure, model choices and access.</p></div>
+            <div class="m-card"><p class="m-label">02 · Access</p><h3>Access to all LLMs</h3><p>Switch between models
+              through one solution and one gateway.</p></div>
+            <div class="m-card"><p class="m-label">03 · Oversight</p><h3>Governance &amp; monitoring</h3><p>Manage
+              access, follow token usage and see where data flows.</p></div>
+            <div class="m-card"><p class="m-label">04 · Cost</p><h3>Pay only for usage</h3><p>See token usage and
+              costs, and avoid unnecessary per-user licences.</p></div>
+            <div class="m-card"><p class="m-label">05 · Openness</p><h3>Open &amp; flexible</h3><p>Built on open
+              source: adapt, extend and connect it to your workflows.</p></div>
+          </div>
+        </section>
+
+        <section class="m-section" id="why-not-chatgpt">
+          <p class="m-label">Compared with subscriptions</p>
+          <h2>Why not just ChatGPT, Claude or Gemini?</h2>
+          <div class="m-table-wrap">
+            <table class="m-table">
+              <thead><tr><th>Compared on</th><th>One AI subscription</th><th>The GenAI Stack</th></tr></thead>
+              <tbody>
+                <tr><td>Models</td><td>One provider’s models</td><td>Claude, GPT, Gemini, Mistral and local models in one place</td></tr>
+                <tr><td>Data</td><td>On the provider’s platform, on their terms</td><td>You choose hosting and model; sensitive work can stay local</td></tr>
+                <tr><td>Price</td><td>Fixed price per user, used or not</td><td>Pay for usage, with cost visible per user and model</td></tr>
+                <tr><td>Openness</td><td>Features and roadmap set by the provider</td><td>Open source: build your own agents and workflows</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="m-small">Not either/or: subscriptions still make sense for the newest features.</p>
+        </section>
+
+        <section class="m-section" id="what-is-it">
+          <p class="m-label">The stack</p>
+          <h2>What is the GenAI Stack?</h2>
+          <p>Many organizations want to use generative AI but lack a clear, safe way to start. The GenAI Stack is a
+            practical entry point: access to models, secure use, workflow design, monitoring, reuse, and guidance on
+            when to use local, cloud or larger models.</p>
+          <p>It is built on open-source parts such as Open WebUI, LiteLLM and Langfuse, which are developed, tested and
+            reviewed by large developer communities. The basic setup can often be built for free, while organizations
+            connect their own APIs, models, hosting and services. The ambition is not another AI tool, but to help
+            organizations build knowledge, share what works, and move away from opaque, vendor-dependent AI.</p>
+          <figure class="m-figure">
+            <img src="{% get_media_prefix %}tools/genai_architecture.png" loading="lazy" alt="The GenAI Stack architecture">
+            <figcaption>The architecture.</figcaption>
+          </figure>
+          <figure class="m-figure">
+            <img src="{% get_media_prefix %}tools/genai_six_reasons.png" loading="lazy" alt="The six principles of why to use the GenAI Stack">
+            <figcaption>Six reasons to use the stack.</figcaption>
+          </figure>
+          <h3>The GenAI Stack helps organizations</h3>
+          <ol class="m-points">
+            <li><span>adopt generative AI in a more structured way</span></li>
+            <li><span>reduce dependency on closed or unclear systems</span></li>
+            <li><span>choose models and compute more deliberately, and test when smaller or local models are enough</span></li>
+            <li><span>use cloud resources only when needed</span></li>
+            <li><span>develop reusable workflows, and document barriers and lessons learned</span></li>
+            <li><span>build shared AI practices across teams, connected to Hybrid Intelligence principles</span></li>
+          </ol>
+        </section>
+
+        <section class="m-section" id="more-than-a-chat">
+          <p class="m-label">What you can do</p>
+          <h2>More than a chat</h2>
+          <div class="m-cards">
+            <div class="m-card"><p class="m-label">01 · Models</p><h3>Many models, one interface</h3><p>Choose a model
+              per chat, compare answers side by side, and use cloud or local models.</p></div>
+            <div class="m-card"><p class="m-label">02 · Cost &amp; CO₂</p><h3>See the price of every answer</h3>
+              <p>Price tracking and EcoLogits show what each answer costs in money, energy and CO₂.</p></div>
+            <div class="m-card"><p class="m-label">03 · Agents</p><h3>Build your own assistants</h3><p>A model with its
+              own instructions, documents, prompts, skills and tools, saved for reuse.</p></div>
+            <div class="m-card"><p class="m-label">04 · Workflows</p><h3>An entry point to workflows</h3><p>Connect
+              automations (n8n) to the chat as a webhook, as a model, or as a tool.</p></div>
+            <div class="m-card"><p class="m-label">05 · Control</p><h3>Manage usage and cost</h3><p>Budgets and models
+              per person or team, and cost, energy and CO₂ per request.</p></div>
+          </div>
+          <figure class="m-figure">
+            <img src="{% get_media_prefix %}tools/genai_models.png" loading="lazy"
+                 alt="An answer in Open WebUI, labelled with the name of the model that wrote it">
+            <figcaption>One interface, any model.</figcaption>
+          </figure>
+          <h3>The big model costs many times more</h3>
+          <p>Split a task into small, clear steps, and a smaller model often gives the same result with fewer tokens,
+            lower cost and less energy. The top models cost 10 to 120 times more per token than small ones. Giving up
+            about 1% performance can save 70–80% energy.</p>
+          <div class="m-table-wrap">
+            <table class="m-table">
+              <thead><tr><th>Instead of</th><th>Aim for</th></tr></thead>
+              <tbody>
+                <tr><td>A quick answer</td><td>An iterative process (<a href="{% url 'ferc' %}" class="m-link">FERC</a>)</td></tr>
+                <tr><td>One big answer</td><td>Small steps you can assess</td></tr>
+                <tr><td>Blind acceptance</td><td>Critical assessment along the way</td></tr>
+                <tr><td>AI decides</td><td>You make the decision</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="m-small">Source: Bakhtiarifard et al., IEEE Xplore, doc. 10448303. Be the conductor, not just the user.</p>
+          <figure class="m-figure">
+            <img src="{% get_media_prefix %}tools/genai_agents.png" loading="lazy"
+                 alt="The agent setup form with name, description, base model, instructions, tools and filters">
+            <figcaption>Setting up your own agent.</figcaption>
+          </figure>
+        </section>
+
+        <section class="m-section" id="principles">
+          <p class="m-label">The ideas behind it</p>
+          <h2>Sovereignty, climate and reuse</h2>
+          <div class="m-cards">
+            <div class="m-card"><p class="m-label">Digital sovereignty</p><h3>Understand and control your AI</h3>
+              <p>Know which models are used, where data goes, what workflows exist and how costs develop. Not avoiding
+                all outside providers, but making informed choices and avoiding needless dependency.</p></div>
+            <div class="m-card"><p class="m-label">Climate-aware AI</p><h3>The right model for the right task</h3>
+              <p>Tools like EcoLogits show the energy and CO₂ of each answer, so it is easier to compare models and
+                not use more compute than needed.</p></div>
+            <div class="m-card"><p class="m-label">Shared workflows</p><h3>Useful work should not disappear</h3>
+              <p>Prompts, workflows and lessons learned are often made locally and lost. The stack aims to store,
+                share and improve them in a shared learning system.</p></div>
+          </div>
+          <div class="m-callout">
+            <p class="m-label">A foundation for Hybrid Intelligence</p>
+            <p>Hybrid Intelligence is not just giving people access to AI. It is designing systems where humans and AI
+              strengthen human judgment, expertise, learning and responsibility. The stack makes AI use visible,
+              governable and shareable, and could build in FERC metrics or a FERC-Bot so users can reflect on the
+              quality of their collaboration with AI.</p>
+          </div>
+        </section>
+
+        <section class="m-section" id="cloud-on-prem">
+          <p class="m-label">Cloud and on-prem deployment</p>
+          <h2>Not either/or, but both/and</h2>
+          <p>Deployment should be chosen per workflow. Not every task needs the largest cloud model, and not every task
+            needs to run locally.</p>
+          <div class="m-cards">
+            <div class="m-card"><p class="m-label">Pathway 01</p><h3>Cloud</h3><p>When speed, scale, managed
+              infrastructure or the most advanced models matter most.</p></div>
+            <div class="m-card"><p class="m-label">Pathway 02</p><h3>On-premises</h3><p>When more control, privacy or
+              local processing is needed, for example an AI Box on a Mac Mini.</p></div>
+            <div class="m-card"><p class="m-label">Gateway</p><h3>One shared gateway</h3><p>LiteLLM routes requests
+              to the right models across both, with one overview of usage, cost and control.</p></div>
+          </div>
+          <figure class="m-figure">
+            <img src="{% get_media_prefix %}tools/genai_deployment.png" loading="lazy"
+                 alt="Two pathways of setup for the GenAI Stack: cloud and on-premises">
+            <figcaption>Two pathways of setup.</figcaption>
+          </figure>
+        </section>
+
+        <section class="m-section" id="getting-started">
+          <p class="m-label">Getting started</p>
+          <h2>Small to start</h2>
+          <p>No graphics card is needed for the first install. The installer sets up the stack with secure defaults,
+            and features can be added later.</p>
+          <div class="m-cards">
+            <div class="m-card"><h3>Requirements</h3><ul>
+              <li>A Linux computer with Docker</li><li>8 GB free disk space</li>
+              <li>One AI provider key (OpenAI, Anthropic, Gemini, Mistral or Azure)</li>
+              <li>Optional: Microsoft sign-in; a graphics card only for local models</li></ul></div>
+            <div class="m-card"><h3>Secure by default</h3><ul>
+              <li>Services only talk on a private network</li>
+              <li>Every message passes one checkpoint (LiteLLM), with keys, budgets and allowed models per group</li>
+              <li>No open sign-up: an admin adds users</li></ul></div>
+          </div>
+          <h3>Every message passes one checkpoint</h3>
+          <ol class="m-points">
+            <li><span><strong>People</strong> log in with their account</span></li>
+            <li><span><strong>Open WebUI</strong>: the chat app they see in the browser</span></li>
+            <li><span><strong>LiteLLM</strong>: the checkpoint for keys, models, budgets and usage</span></li>
+            <li><span><strong>AI providers</strong>: OpenAI, Anthropic, Azure, or a local model via Ollama</span></li>
+          </ol>
+        </section>
+
+        <section class="m-section" id="roadmap">
+          <p class="m-label">Roadmap</p>
+          <h2>How the initiative develops</h2>
+          <ol class="m-points">
+            <li><span><strong>Build the foundation.</strong> The core stack, the technical setup, governance, and the
+              link to digital sovereignty and Hybrid Intelligence.</span></li>
+            <li><span><strong>Test with organizations.</strong> Real workflows with selected partners: what can run
+              locally, what needs the cloud, and what support is needed.</span></li>
+            <li><span><strong>Operationalize the stack.</strong> Turn pilots into a usable setup with workflows,
+              deployment choices, support, and tracking of usage, cost and impact.</span></li>
+            <li><span><strong>Scale through shared learning.</strong> Turn workflows and lessons learned into reusable
+              resources for wider adoption.</span></li>
+          </ol>
+          <div class="m-cards">
+            <div class="m-card"><h3>Where we stand</h3><ul>
+              <li>The stack runs daily at the Center for Hybrid Intelligence</li>
+              <li>Three pilots: CHI, Innovation Living, Bagger Sørensen</li>
+              <li>A pilot package and an FAQ for non-technical readers</li></ul></div>
+            <div class="m-card"><h3>What is hard</h3><ul>
+              <li>Even motivated partners need close support to start</li>
+              <li>Guides go out of date quickly</li>
+              <li>Without in-house IT, companies depend on outside help</li></ul></div>
+          </div>
+        </section>
+
+        <section class="m-section" id="take-part">
+          <p class="m-label">Get involved</p>
+          <h2>Three ways to take part</h2>
+          <p>The GenAI Stack is not a finished product. We are building the foundation, testing it with organizations,
+            and documenting what it really takes to run it.</p>
+          <div class="m-cards">
+            <div class="m-card"><p class="m-label">01 · Running now</p><h3>Pilot projects</h3><p>We set the stack up
+              together with your organization: sign-in, model access and the first workflows.</p></div>
+            <div class="m-card"><p class="m-label">02 · Coming up</p><h3>GenAI Stack seminar</h3><p>An open seminar on
+              the setup and the lessons from the pilots. More than 100 people have signed up.</p></div>
+            <div class="m-card"><p class="m-label">03 · Next</p><h3>Technical deep dives</h3><p>Focused sessions on the
+              individual parts and deployment options, with Electrical and Computer Engineering at Aarhus
+              University.</p></div>
+          </div>
+          <p class="m-quote">Not just consuming AI tools, but learning, building and sharing better ways of working
+            with AI.</p>
+        </section>
+      </article>
+    </div>
+
+    <div class="container">
+      {% include 'buttons/tools/tools_series.html' with here='stack' %}
+    </div>
+  </main>
+
+  {% include 'footer.html' %}
+
+  <script src="{% static 'General/JS/header_transparent.js' %}"></script>
+  <script src="{% static 'General/JS/header_hide.js' %}"></script>
+  <script src="{% static 'General/JS/phone_menu.js' %}"></script>
+  <script src="{% static 'Page 4/JS/coauthors_list.js' %}"></script>
+  <script src="{% static 'Page 4/JS/coauthors_popup.js' %}"></script>
+  <script src="{% static 'Page 1 (main)/JS - Animations/settings.js' %}"></script>
+  <script src="{% static 'Page 1 (main)/JS - Animations/background_lines.js' %}"></script>
+  <script src="{% static 'General/JS/section_lines.js' %}"></script>
+  <script src="{% static 'General/JS/count_up.js' %}"></script>
+  <!-- Marks the part you are reading in the Contents guide (shared with the Manifesto pages) -->
+  <script src="{% static 'Buttons/Manifesto/JS/manifesto_contents.js' %}"></script>
+</body>
+</html>

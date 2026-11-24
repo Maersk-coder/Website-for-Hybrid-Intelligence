@@ -1,0 +1,110 @@
+/* TOOLS & FRAMEWORKS PAGES: the extra look for the pages in the Tools & Frameworks menu
+   (FERC, 4P Framework, GenAI Stack, Environmental toolbox, HI Design Playbook, and the overview page).
+   These pages also use the text styles of the Manifesto pages (Buttons/Manifesto/CSS/manifesto.css):
+   the Contents guide, the parts with a navy line on top, figures, highlighted boxes, cards, tables and the paper box.
+   The background, the page heading and the "share" box come from General/CSS/button_page.css. */
+
+/* ----- The five tools and frameworks as cards, with a short text under each (tools_series.html):
+   the overview page's main content, and the end of each tool page ----- */
+.tools-page .series-list { row-gap: 56px; }
+.series-text { margin: 10px 0 0; font-size: 15px; font-weight: 300; line-height: 1.55; color: rgba(10, 0, 51, 0.7); }
+
+/* ----- Names shown as small tags (e.g. the organizations that have used FERC) ----- */
+.name-tags { display: flex; flex-wrap: wrap; gap: 8px; margin: 24px 0 8px; padding: 0; list-style: none; }
+.name-tags li {
+  padding: 6px 12px;
+  border: 1px solid rgba(10, 0, 51, 0.15); border-radius: 999px;
+  background: rgba(255, 255, 255, 0.55);
+  font-size: 13px;
+}
+
+/* ----- A card with a small number or label on top (steps, phases, demos) ----- */
+.m-card .m-label { margin-bottom: 8px; }
+.m-card a { display: inline-block; margin-top: 14px; font-size: 14px; font-weight: 500; color: var(--indigo); text-decoration: underline; }
+.m-card ul { margin: 10px 0 0; padding-left: 18px; }
+.m-section .m-card li { font-size: 15px; line-height: 1.5; color: rgba(10, 0, 51, 0.75); }
+
+/* ----- Simple bars (the AMIE study on the Design Playbook page): the bar's width = the number ----- */
+.bars { margin: 32px 0; padding: 0; list-style: none; max-width: 640px; }
+.bars li { display: grid; grid-template-columns: 130px 1fr 64px; gap: 16px; align-items: center; padding: 8px 0; }
+.bar-name { font-size: 15px; }
+.bar-track { height: 14px; background: rgba(10, 0, 51, 0.08); }
+.bar-fill { display: block; height: 100%; width: var(--value); background: var(--indigo); }   /* --value is set in the HTML, e.g. 59.1% */
+.bar-value { font-size: 15px; font-weight: 500; font-variant-numeric: tabular-nums; text-align: right; }
+
+/* ----- The ten design patterns (Design Playbook): each is a <details>, click it to open ----- */
+.patterns { margin: 32px 0; padding: 0; list-style: none; }
+.pattern { border-top: 1px solid rgba(10, 0, 51, 0.12); }
+.patterns li:last-child .pattern { border-bottom: 1px solid rgba(10, 0, 51, 0.12); }
+.pattern summary {
+  display: grid; grid-template-columns: 44px 1fr auto; gap: 12px; align-items: baseline;
+  padding: 18px 0;
+  cursor: pointer; list-style: none;
+}
+.pattern summary::-webkit-details-marker { display: none; }
+.pattern summary::after { content: "+"; font-size: 20px; }              /* + when closed, × when open */
+.pattern[open] summary::after { content: "\00D7"; }
+.pattern summary:hover .pattern-name { text-decoration: underline; }     /* instant, no fade */
+.pattern-number { font-size: 13px; font-weight: 500; color: var(--indigo); font-variant-numeric: tabular-nums; }
+.pattern-name { display: block; font-size: 19px; font-weight: 400; }
+.pattern-theme { display: block; margin-top: 2px; font-size: 13px; color: rgba(10, 0, 51, 0.55); }
+.pattern-body { padding: 0 0 28px 56px; }
+.manifesto-page .pattern-body .m-quote { margin-bottom: 16px; font-size: 22px; }
+.pattern-body .m-cards { margin: 20px 0; }
+
+/* ----- Environmental toolbox: the filter buttons ----- */
+.tool-filters { margin: 0 0 12px; scroll-margin-top: calc(var(--header-h) + 24px); }
+.tool-filters p { margin: 20px 0 10px; font-size: 13px; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; color: rgba(10, 0, 51, 0.55); }
+.tool-filters div { display: flex; flex-wrap: wrap; gap: 8px; }
+.tool-filters .intro-tag span { margin-left: 4px; opacity: 0.6; font-variant-numeric: tabular-nums; }
+.manifesto-page .tools-shown { margin: 24px 0 8px; font-size: 14px; color: rgba(10, 0, 51, 0.6); }
+
+/* ----- Environmental toolbox: the tools as cards, two per row, grouped by kind ----- */
+.m-section .tool-group { margin: 48px 0 16px; font-size: 22px; }
+.tool-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.tool-card { display: flex; flex-direction: column; padding: 24px; background: var(--white); border: 1px solid rgba(10, 0, 51, 0.1); }
+.tool-card h4 { margin: 0; font-size: 19px; font-weight: 500; }
+.manifesto-page .tool-by { margin: 4px 0 10px; font-size: 13px; color: rgba(10, 0, 51, 0.6); }
+.tool-badge {
+  align-self: flex-start;
+  margin-bottom: 12px; padding: 3px 10px;
+  background: var(--lavender); color: var(--navy);
+  font-size: 12px; font-weight: 500;
+}
+.manifesto-page .tool-card p { margin: 0 0 14px; font-size: 15px; line-height: 1.55; }
+.tool-facts { display: grid; grid-template-columns: 80px 1fr; gap: 4px 12px; margin: 0 0 14px; font-size: 13px; }
+.tool-facts dt { font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; font-size: 11px; color: var(--indigo); padding-top: 2px; }
+.tool-facts dd { margin: 0; font-weight: 300; }
+.tool-notes { margin: 0 0 16px; padding: 0; list-style: none; }
+.manifesto-page .tool-notes li { margin: 0 0 6px; font-size: 14px; line-height: 1.5; }
+.tool-notes b { display: inline-block; width: 18px; color: var(--indigo); }
+.tool-link { margin-top: auto; display: flex; align-items: baseline; gap: 10px; font-size: 14px; }
+.tool-link a { font-weight: 500; color: var(--indigo); text-decoration: underline; }
+.tool-link span { font-size: 13px; color: rgba(10, 0, 51, 0.5); }
+
+/* ----- Environmental toolbox: guidelines and further reading, as a list with thin lines between ----- */
+.doc-list { list-style: none; margin: 24px 0 0; padding: 0; }
+.doc-list li { padding: 20px 0; border-top: 1px solid rgba(10, 0, 51, 0.12); }
+.doc-list h4 { margin: 4px 0 4px; font-size: 18px; font-weight: 400; }
+.manifesto-page .doc-list .m-label { margin: 0; font-size: 12px; }
+.manifesto-page .doc-list p { margin: 0 0 8px; font-size: 15px; line-height: 1.55; }
+.manifesto-page .doc-list .tool-by { margin: 0 0 8px; }
+
+/* ----- Smaller screens ----- */
+@media (max-width: 1000px) {
+  .tools-page .series-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 640px) {
+  .tools-page .series-list { grid-template-columns: 1fr; }
+}
+@media (max-width: 700px) {
+  .tool-list { grid-template-columns: 1fr; }
+  .pattern-body { padding-left: 0; }
+  .bars li { grid-template-columns: 96px 1fr 56px; gap: 10px; }
+}
+
+/* A heading that is there for screen readers (which read pages aloud), but not shown on the screen */
+.visually-hidden {
+  position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden;
+  clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}

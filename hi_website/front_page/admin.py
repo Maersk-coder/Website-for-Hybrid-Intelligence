@@ -2,7 +2,8 @@ from django.contrib import admin
 
 from .emails import send_issue_to_everyone
 from .models import (FaqCategory, FaqQuestion, Newsletter, PressArticle, Publication, ResearchSubmission,
-                     Signature, Subscriber, UseCase, UseCaseSubmission)
+                     Signature, Subscriber, UseCase, UseCaseSubmission,
+                     EnvironmentalTool, ToolboxDocument)
 
 # @admin.register(...) puts a table on the admin site (the same as admin.site.register(...)),
 # and the class below it says how the list looks: which columns, a search box, etc.
@@ -101,3 +102,23 @@ class UseCaseSubmissionAdmin(admin.ModelAdmin):
     list_display_links = ['title']
     search_fields = ['title', 'organisation', 'name', 'email', 'description']
     readonly_fields = ['submitted_at']
+
+
+@admin.register(EnvironmentalTool)
+class EnvironmentalToolAdmin(admin.ModelAdmin):
+    """ The tools on the Environmental toolbox page. "order" sets the place on the page. """
+    list_display = ['order', 'name', 'kind', 'phase', 'publication']
+    list_display_links = ['name']
+    list_editable = ['order']
+    list_filter = ['kind', 'phase', 'publication']
+    search_fields = ['name', 'made_by', 'description']
+
+
+@admin.register(ToolboxDocument)
+class ToolboxDocumentAdmin(admin.ModelAdmin):
+    """ The guidelines and further reading on the Environmental toolbox page. """
+    list_display = ['order', 'title', 'kind', 'year', 'made_by']
+    list_display_links = ['title']
+    list_editable = ['order']
+    list_filter = ['kind', 'publisher']
+    search_fields = ['title', 'made_by', 'description']

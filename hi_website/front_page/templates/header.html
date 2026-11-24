@@ -33,7 +33,42 @@
             </div>
           </div>
         </div>
-        <a href="#">Tools &amp; Frameworks <span class="chevron">⌄</span></a>
+        <!-- The Tools & Frameworks dropdown: works like the Manifesto dropdown above.
+             Clicking "Tools & Frameworks" itself opens the page with all five as cards. -->
+        <div class="nav-dropdown">
+          <a href="{% url 'tools_frameworks' %}" class="nav-dropdown-button">Tools &amp; Frameworks <span class="chevron">⌄</span></a>
+          <div class="dropdown-panel">
+            <div class="dropdown-inner">
+              <p class="dropdown-label">Tools &amp; Frameworks</p>
+              <a href="{% url 'ferc' %}" class="dropdown-item">
+                <span class="dropdown-number">01</span>
+                <span><strong>The FERC Framework</strong>
+                  <span class="dropdown-text">Frame, Explore, Refine, Commit: keep human authorship</span></span>
+              </a>
+              <a href="{% url 'four_p_framework' %}" class="dropdown-item">
+                <span class="dropdown-number">02</span>
+                <span><strong>4P Framework</strong>
+                  <span class="dropdown-text">Projects, Platform, Policies and People</span></span>
+              </a>
+              <a href="{% url 'genai_stack' %}" class="dropdown-item">
+                <span class="dropdown-number">03</span>
+                <span><strong>GenAI Stack</strong>
+                  <span class="dropdown-text">An open, sovereign foundation for generative AI</span></span>
+              </a>
+              <a href="{% url 'environmental_toolbox' %}" class="dropdown-item">
+                <span class="dropdown-number">04</span>
+                <span><strong>Environmental toolbox</strong>
+                  <span class="dropdown-text">27 tools for the energy and CO₂ of AI</span></span>
+              </a>
+              <a href="{% url 'design_playbook' %}" class="dropdown-item">
+                <span class="dropdown-number">05</span>
+                <span><strong>HI Design Playbook</strong>
+                  <span class="dropdown-text">Ten design patterns for Hybrid Intelligence interfaces</span></span>
+              </a>
+              <a href="{% url 'tools_frameworks' %}" class="dropdown-all">See all tools &amp; frameworks &rarr;</a>
+            </div>
+          </div>
+        </div>
         <a href="{% url 'research' %}">Research</a>
         <a href="{% url 'use_cases' %}">Use Cases</a>
         <a href="{% url 'press' %}">Press</a>
@@ -62,7 +97,15 @@
         <a href="{% url 'econ_manifesto' %}">ECON Manifesto</a>
         <a href="{% url 'education_manifesto' %}">Education Manifesto</a>
       </details>
-      <a href="#">Tools &amp; Frameworks <span class="chevron">⌄</span></a>
+      <details class="phone-sub">
+        <summary>Tools &amp; Frameworks <span class="chevron">⌄</span></summary>
+        <a href="{% url 'tools_frameworks' %}">All tools &amp; frameworks</a>
+        <a href="{% url 'ferc' %}">The FERC Framework</a>
+        <a href="{% url 'four_p_framework' %}">4P Framework</a>
+        <a href="{% url 'genai_stack' %}">GenAI Stack</a>
+        <a href="{% url 'environmental_toolbox' %}">Environmental toolbox</a>
+        <a href="{% url 'design_playbook' %}">HI Design Playbook</a>
+      </details>
       <a href="{% url 'research' %}">Research</a>
       <a href="{% url 'use_cases' %}">Use Cases</a>
       <a href="{% url 'press' %}">Press</a>

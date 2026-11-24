@@ -1,0 +1,450 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The FERC Framework · Hybrid Intelligence</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'General/CSS/base.css' %}">
+  <link rel="stylesheet" href="{% static 'General/CSS/buttons.css' %}">
+  <link rel="stylesheet" href="{% static 'General/CSS/header.css' %}">
+  <link rel="stylesheet" href="{% static 'General/CSS/phone_menu.css' %}">
+  <link rel="stylesheet" href="{% static 'General/CSS/section_lines.css' %}">
+  <link rel="stylesheet" href="{% static 'General/CSS/button_page.css' %}">
+  <link rel="stylesheet" href="{% static 'Page 4/CSS/final_section.css' %}">
+  <link rel="stylesheet" href="{% static 'Page 4/CSS/coauthors_popup.css' %}">
+  <!-- The text styles shared with the Manifesto pages, then the extras for the Tools & Frameworks pages -->
+  <link rel="stylesheet" href="{% static 'Buttons/Manifesto/CSS/manifesto.css' %}">
+  <link rel="stylesheet" href="{% static 'Buttons/Tools/CSS/tools.css' %}">
+</head>
+<body class="manifesto-page tools-page button-page">
+
+  <!-- Background (decoration only): Page 1's faint rippling lines, the same as on the other button pages -->
+  <section class="page-background" aria-hidden="true">
+    <canvas class="section-lines" data-around=".page-lines-center" data-ring-size="0.9"></canvas>
+    <div class="page-lines-center"></div>
+  </section>
+
+  {% include 'header.html' %}
+
+  <main>
+    <!-- The heading (shared look for button pages) -->
+    <header class="page-intro">
+      <div class="intro-frame" aria-hidden="true">
+        <span class="intro-line across top"></span><span class="intro-line across bottom"></span>
+        <span class="intro-line down left"></span><span class="intro-line down right"></span>
+        <span class="intro-node tl"></span><span class="intro-node tr"></span>
+        <span class="intro-node bl"></span><span class="intro-node br"></span>
+      </div>
+      <div class="container intro-inner">
+        <p class="intro-eyebrow">Tools &amp; Frameworks · The FERC Framework</p>
+        <h1>From the perfect prompt to the <span class="intro-highlight">perfect collaboration</span></h1>
+        <p class="intro-lead">FERC (Frame, Explore, Refine, Commit) is a framework for governed human–AI collaboration.
+          It keeps human intent, judgment and responsibility visible in every round of working with generative AI.</p>
+        <!-- data-suffix="+" keeps the + while the number counts up (General/JS/count_up.js) -->
+        <dl class="intro-facts">
+          <div><dt>People trained</dt><dd data-count="2500" data-suffix="+">2500+</dd></div>
+          <div><dt>Organizations</dt><dd data-count="20" data-suffix="+">20+</dd></div>
+          <div><dt>Phases</dt><dd data-count="4">4</dd></div>
+          <div><dt>Authors</dt><dd data-count="20">20</dd></div>
+        </dl>
+      </div>
+    </header>
+
+    <div class="container manifesto-content manifesto-layout">
+
+      <!-- Left: the Contents guide. Each link jumps to its part below (#...). -->
+      <nav class="page-contents" aria-label="Contents">
+        <h2>Contents</h2>
+        <ul>
+          <li><a href="#three-ideas">Three ideas behind FERC</a></li>
+          <li><a href="#one-shot">One-shot prompting</a></li>
+          <li><a href="#prediction-judgment">Prediction and judgment</a></li>
+          <li><a href="#how-it-works">How FERC works</a></li>
+          <li><a href="#dinner">A very small example</a></li>
+          <li><a href="#decomposition">Problem decomposition</a></li>
+          <li><a href="#fake-ferc">Fake FERC</a></li>
+          <li><a href="#ferc-bot">FERC-Bot</a></li>
+          <li><a href="#workshop">Workshop Generator</a></li>
+          <li><a href="#maturity">Maturity model</a></li>
+          <li><a href="#research">Research behind FERC</a></li>
+          <li><a href="#get-involved">Get involved</a></li>
+        </ul>
+      </nav>
+
+      <article>
+        <section class="m-section" id="three-ideas">
+          <p class="m-label">Three ideas</p>
+          <h2>What FERC is for</h2>
+          <div class="m-cards">
+            <div class="m-card"><p class="m-label">01 · Authorship</p><h3>Human intent, kept explicit</h3>
+              <p>Authorship drift is gradual: goals, criteria and finally responsibility move to the system without
+                anyone deciding that they should. FERC makes each of those moves a step someone has to take.</p></div>
+            <div class="m-card"><p class="m-label">02 · Process</p><h3>Governance, not better prompts</h3>
+              <p>Prompt frameworks structure the first message. FERC governs what happens across rounds: how
+                alternatives are obtained, how judgment rebuilds the next question, and when the work stops.</p></div>
+            <div class="m-card"><p class="m-label">03 · Measurement</p><h3>Collaboration you can score</h3>
+              <p>The guiding question is not “was the answer good?” but “was the collaboration well structured and
+                authorship-preserving?” That question has an answer you can record.</p></div>
+          </div>
+          <h3>Where it has been used</h3>
+          <p>More than 2,500 people have been trained in FERC, in companies, the public sector and education: from trade
+            unions and supermarket chains to universities, libraries and the European Commission. Among them:</p>
+          <ul class="name-tags">
+            <li>REMA 1000</li><li>3F</li><li>YERUN</li><li>Coimbra Group</li><li>HK Danmark</li>
+            <li>Herning Bibliotekerne</li><li>Finansforbundet</li><li>Cabka</li><li>Innovation Living</li>
+            <li>Kvadrat</li><li>European Commission</li><li>DMJX</li><li>International Business College</li><li>LEGO</li>
+          </ul>
+        </section>
+
+        <!-- The paper: its front page, a link to it, and the citation -->
+        <aside class="paper-box">
+          <span class="share-node tl" aria-hidden="true"></span><span class="share-node tr" aria-hidden="true"></span>
+          <span class="share-node bl" aria-hidden="true"></span><span class="share-node br" aria-hidden="true"></span>
+          <img class="paper-cover" src="{% get_media_prefix %}tools/ferc_cover.png"
+               alt="First page of the paper Ensuring Human Authorship in the Age of Generative AI" loading="lazy">
+          <div>
+            <p class="m-label">The paper · NordiCHI 2026</p>
+            <h2>Ensuring Human Authorship in the Age of Generative AI</h2>
+            <div class="paper-buttons">
+              <a href="https://www.researchgate.net/publication/403595998_Ensuring_Human_Authorship_in_the_Age_of_Generative_AI_The_FERC_Framework_for_Governed_Human-AI_Collaboration"
+                 class="btn btn-dark" target="_blank" rel="noopener">Read the research article</a>
+              <a href="https://www.researchgate.net/publication/403595998_Ensuring_Human_Authorship_in_the_Age_of_Generative_AI_The_FERC_Framework_for_Governed_Human-AI_Collaboration"
+                 class="btn-arrow" target="_blank" rel="noopener" aria-label="Read the research article">&rarr;</a>
+            </div>
+            <details class="paper-citation">
+              <summary>Suggested citation</summary>
+              <p>Sherson, J., Rafner, J., Reiter-Palmon, R., Lebuda, I., Söllner, M., Kenett, Y. N., Emruli, B., Rindle,
+                M., Weiss, S., Goecke, B., Vinchon, F., Mao, Y., Dellermann, D., Rahimi, S., Marler, J. H., Nguyen, A.,
+                Bjerring, J. C., &amp; DiPaola, S. (in press, 2026). Ensuring human authorship in the age of generative
+                AI: The FERC framework for governed human–AI collaboration. Accepted for NordiCHI 2026 conference
+                proceedings.</p>
+            </details>
+          </div>
+        </aside>
+
+        <section class="m-section" id="one-shot">
+          <p class="m-label">Why we built it</p>
+          <h2>One-shot prompting</h2>
+          <figure class="m-figure">
+            <img src="{% get_media_prefix %}tools/ferc_prompt_frameworks.png" loading="lazy"
+                 alt="Posters of popular ChatGPT prompt frameworks, crossed out">
+            <figcaption>Off-the-shelf prompt frameworks solve the wrong problem.</figcaption>
+          </figure>
+          <div class="m-cards">
+            <div class="m-card"><h3>The framing</h3><p>Ask for a finished product and the model supplies the goal,
+              the audience and the success criteria for you. You will not notice, because the output looks like an
+              answer to your question.</p></div>
+            <div class="m-card"><h3>The alternatives</h3><p>One fluent response arrives and the search space closes
+              before it opened. There is nothing left to compare the answer against.</p></div>
+            <div class="m-card"><h3>The evaluation</h3><p>Asking for a better version is polishing, not judgment. Real
+              evaluation is comparative and changes the criteria, so the next round searches somewhere else.</p></div>
+            <div class="m-card"><h3>The responsibility</h3><p>Without an explicit stop, work ends when the tokens, the
+              confidence or the calendar run out. A decision nobody made is a decision nobody owns.</p></div>
+          </div>
+          <p>Left unmanaged, this leads to deskilling: generation replaces learning, and the economic value of human
+            expertise falls. Generative AI tends to help less-experienced users most, which gives organizations a
+            rational reason to underinvest in building expertise at all. FERC is the behavioural answer to that: the
+            layer where a professional keeps evaluative authority across rounds and ends with accountable
+            commitment.</p>
+        </section>
+
+        <section class="m-section" id="prediction-judgment">
+          <p class="m-label">What the human is for</p>
+          <h2>Prediction and judgment: a lasting definition of complementarity</h2>
+          <p>Asking which tasks AI will take is the wrong question, because the answer changes with every model release.
+            The lasting question is what kind of work each side is suited to. <strong>Machines do prediction</strong>:
+            they are strong wherever large amounts of structured data exist. <strong>Humans do judgment</strong>:
+            evaluation and decisions that rest on tacit, contextual knowledge that cannot be written down in the first
+            place.</p>
+          <p>Between the two sits a scale, not a switch: human-led work with machine suggestions, shared tasks, and
+            machine-led work with human checking. The line moves as more knowledge becomes available to machines, which
+            is why the position has to be chosen deliberately for each task. FERC is how that choice gets made, one
+            interaction at a time.</p>
+          <figure class="m-figure">
+            <img src="{% get_media_prefix %}tools/ferc_prediction_judgment.png" loading="lazy"
+                 alt="A scale from judgment to prediction: no automation, human dominated, shared task, machine dominated, full automation">
+            <figcaption>From judgment to prediction: a scale, not a switch.</figcaption>
+          </figure>
+        </section>
+
+        <section class="m-section" id="how-it-works">
+          <p class="m-label">The cycle</p>
+          <h2>How FERC works</h2>
+          <p>Four phases, each a governance step that cannot be merged with its neighbour without bringing back a familiar
+            failure: generation without criteria, refinement without alternatives, iteration without an ending.</p>
+          <figure class="m-figure">
+            <img src="{% get_media_prefix %}tools/ferc_cycle.png" loading="lazy"
+                 alt="The FERC Framework: Frame, Explore, Refine and Commit as a cycle">
+            <figcaption>Frame, Explore, Refine, Commit.</figcaption>
+          </figure>
+          <div class="m-cards">
+            <div class="m-card"><p class="m-label">Frame</p><h3>Problem construction</h3><p>You set the goal, the
+              audience and the criteria before any ideas are generated.</p></div>
+            <div class="m-card"><p class="m-label">Explore</p><h3>Divergent thinking</h3><p>Ask for several genuinely
+              different options, not one answer.</p></div>
+            <div class="m-card"><p class="m-label">Refine</p><h3>Iterative elaboration</h3><p>Compare the options; what
+              you learn becomes the brief for the next round.</p></div>
+            <div class="m-card"><p class="m-label">Commit</p><h3>Convergent evaluation</h3><p>You choose, and you own
+              the result.</p></div>
+          </div>
+
+          <h3>Five principles for FERC</h3>
+          <p>Ensure human authorship by becoming the playing coach of your AI.</p>
+          <ol class="m-points">
+            <li><span>Use FERC for text products such as ideas and drafts. Searching for information works differently.</span></li>
+            <li><span>FERC is a standard procedure that raises the floor, not a religion to be followed slavishly.</span></li>
+            <li><span>Never use AI as an expert beyond your own, or your organization’s, expertise.</span></li>
+            <li><span>Break the collaboration into steps small enough that you can ask for options and evaluate them.</span></li>
+            <li><span>Small steps mean lower energy use and cost, and less dependence on Silicon Valley models.</span></li>
+          </ol>
+
+          <h3>The Explore–Refine loop is the engine</h3>
+          <p>Explore and Refine are meant to be run more than once. Each Refine is not a request for a nicer output but a
+            rewrite of the brief: what the comparison taught you becomes the constraint for the next set of options. With
+            each round there is less AI slop and more of your own ownership.</p>
+          <figure class="m-figure">
+            <img src="{% get_media_prefix %}tools/ferc_less_slop.png" loading="lazy"
+                 alt="Bar chart over three rounds: AI slop falls and your ownership rises">
+            <figcaption>An illustration, not measured data.</figcaption>
+          </figure>
+
+          <h3>When to use it</h3>
+          <div class="m-cards">
+            <div class="m-card"><h3>Run the full cycle when …</h3><ul>
+              <li>you are the author of a text product, an assignment, feedback or a course</li>
+              <li>the task is new or open-ended</li>
+              <li>the quality has to be defensible to others</li></ul></div>
+            <div class="m-card"><h3>You can skip it when …</h3><ul>
+              <li>you are replying to a short email</li>
+              <li>the flow is linear and familiar</li>
+              <li>you are looking for facts: ask for a source instead</li></ul></div>
+          </div>
+          <p>Once you know FERC, you also know when you don’t need it.</p>
+
+          <h3>The FERC sweet spot</h3>
+          <p>At one end is minimal-effort answer seeking: you ask, the model delivers, and framing, evaluation and
+            criteria are outsourced. At the other is intensive Socratic tutoring, which builds deep reasoning but takes
+            a lot of effort and does not scale in an organization. FERC is the crossing point: enough human effort to
+            keep authorship, little enough to repeat on a Tuesday afternoon.</p>
+          <figure class="m-figure">
+            <img src="{% get_media_prefix %}tools/ferc_sweet_spot.png" loading="lazy"
+                 alt="Graph of student effort against authorship and agency outsourcing, with the FERC sweet spot">
+            <figcaption>Human effort falls and outsourced authorship rises from Socratic tutoring towards passive
+              answer-seeking.</figcaption>
+          </figure>
+        </section>
+
+        <section class="m-section" id="dinner">
+          <p class="m-label">A very small example</p>
+          <h2>What’s for dinner?</h2>
+          <p>The cheapest way to learn the cycle is on something with no stakes at all. Watch where the judgment
+            sits.</p>
+          <div class="m-cards">
+            <div class="m-card"><p class="m-label">1 · Frame</p><h3>The frame comes before the ideas</h3><ul>
+              <li>Two adults</li><li>About 25 minutes, simple</li><li>Spinach, eggs and tomatoes</li>
+              <li>No meat, nothing spicy</li></ul></div>
+            <div class="m-card"><p class="m-label">2 · Explore</p><h3>Five options inside the frame</h3><ul>
+              <li>Pasta (20 min)</li><li>Omelette (15 min)</li><li>Chickpea salad (10–15 min)</li>
+              <li>Eggs in tomato pan (25 min)</li><li>Crispy tortillas (20 min)</li></ul></div>
+            <div class="m-card"><p class="m-label">3 · Refine</p><h3>Weigh up, then explore again</h3>
+              <p>+ Feels like a proper dinner. − Uses almost all my time. What would make one more appealing?
+                “Something warm, with five minutes to spare.”</p></div>
+            <div class="m-card"><p class="m-label">4 · Commit</p><h3>You choose and own it</h3>
+              <p>Tomato pan with spinach, eggs and rye croutons: fits the frame, about 20 minutes, no shopping needed.
+                The AI never decides. You do.</p></div>
+          </div>
+          <p>Nothing here requires an AI, and that is the point. The structure is the same whether the decision is
+            tonight’s meal or a market-entry strategy; only the cost of getting it wrong changes.</p>
+        </section>
+
+        <section class="m-section" id="decomposition">
+          <p class="m-label">Problem decomposition</p>
+          <h2>Decompose until evaluation is realistic</h2>
+          <p>Most FERC work needs one cycle. When a task is genuinely ill-defined, you run FERC twice: once on the
+            problem and once on the solution. This is the Double Diamond read as an interaction pattern.</p>
+          <figure class="m-figure">
+            <img src="{% get_media_prefix %}tools/ferc_double.png" loading="lazy"
+                 alt="The Double FERC process: two chained FERC cycles over the problem space and the solution space">
+            <figcaption>The Double FERC process: human-led framing, structured exploration, evaluative control.</figcaption>
+          </figure>
+          <div class="m-cards">
+            <div class="m-card"><p class="m-label">Cycle 1</p><h3>The problem space</h3><p>Frame the situation, not
+              the deliverable. Explore different definitions of the problem, compare them with what you know, and
+              commit to one framing in writing.</p></div>
+            <div class="m-card"><p class="m-label">Cycle 2</p><h3>The solution space</h3><p>The chosen framing becomes
+              the frame of the second cycle. Explore ways to carry it out, refine them against cost, risk and
+              capability, and commit to one.</p></div>
+          </div>
+          <div class="m-callout">
+            <p class="m-label">Principle 4 · The Human Review Horizon</p>
+            <p>You can only evaluate what you can understand. Ten thousand lines of code from an agent, or a
+              thirty-page plan, cannot be refined, only accepted. Your review horizon is the largest amount you can
+              meaningfully evaluate in one FERC cycle. If the expected output is bigger than that, break the task down
+              first.</p>
+          </div>
+          <p>For example, writing a whole essay in one go is beyond the horizon. Four smaller levels each fit inside it,
+            and each can go through the FERC loop before you move on:</p>
+          <ol class="m-points">
+            <li><span><strong>State the core message.</strong> What should the reader understand or believe?</span></li>
+            <li><span><strong>Build the narrative arc.</strong> What is the journey from introduction to conclusion?</span></li>
+            <li><span><strong>Build the outline.</strong> Which sections deliver each part of the story?</span></li>
+            <li><span><strong>Write the text.</strong> How do I say each part clearly, in my own voice?</span></li>
+          </ol>
+          <figure class="m-figure">
+            <img src="{% get_media_prefix %}tools/ferc_decomposition.png" loading="lazy"
+                 alt="Problem decomposition: a full grant application split into smaller units that each fit one review cycle">
+            <figcaption>Smaller steps also need smaller models: less token cost, a lower footprint.</figcaption>
+          </figure>
+        </section>
+
+        <section class="m-section" id="fake-ferc">
+          <p class="m-label">The failure mode</p>
+          <h2>It looks like FERC, but it isn’t</h2>
+          <p>Running the four phases is not the same as exercising them. Once FERC becomes the expected way to work, the
+            cheapest response is to perform it: paste the task in, take what comes back, and describe the result
+            afterwards in the words of framing and refinement.</p>
+          <div class="m-cards">
+            <div class="m-card"><h3>Fake FERC</h3><p>Frame without professional context → click send → accept the
+              first output → done. You never choose between options.</p></div>
+            <div class="m-card"><h3>FERC</h3><p>Frame with your knowledge and criteria → ask for several options ⇄
+              refine: what do you like, and why? → commit: you own the result.</p></div>
+          </div>
+          <p>The result looks professional but lacks professional grounding, and errors are carried forward invisibly.
+            At organizational scale the HI Manifesto calls this HI-washing. Skipping FERC on purpose for low-risk work is
+            fine, as long as you say so. Faking it is the one version with no defence.</p>
+        </section>
+
+        <section class="m-section" id="ferc-bot">
+          <p class="m-label">The instrument</p>
+          <h2>FERC-Bot</h2>
+          <p>Understanding an idea rarely changes everyday habits. FERC-Bot puts the four phases into a live chat and
+            gives a score for each phase, with a short explanation: did you define goals and criteria, did you ask for
+            genuine alternatives, did your comparison reshape the next round, did you decide deliberately? The quality of
+            the content itself remains the domain expert’s responsibility.</p>
+          <figure class="m-figure">
+            <img src="{% get_media_prefix %}tools/ferc_bot_interface.png" loading="lazy"
+                 alt="The FERC-Bot interface: a chat panel with a live scoring sidebar for Frame, Explore, Refine and Commit">
+            <figcaption>A normal chat, plus a live panel that tracks the quality of the collaboration across the four
+              phases. Already used by public and private organizations.</figcaption>
+          </figure>
+          <p><a href="https://public.3.basecamp.com/p/ExQEV9KB7hRPaCmjv7EdJrPj" class="m-link" target="_blank" rel="noopener">Watch FERC-Bot in action &rarr;</a></p>
+        </section>
+
+        <section class="m-section" id="workshop">
+          <p class="m-label">Workshop tool</p>
+          <h2>Workshop Generator</h2>
+          <p>The hardest part of a FERC workshop is finding a case that participants recognize and can finish in fifteen
+            minutes. This tool builds one on the spot from just a company name, using only publicly known information,
+            and then guides the chosen exercise one phase and one question at a time.</p>
+          <figure class="m-figure">
+            <img src="{% get_media_prefix %}tools/ferc_workshop_studio.png" loading="lazy"
+                 alt="FERC Workshop Studio: a sandbox that generates exercises tailored to an organization">
+            <figcaption>FERC Workshop Studio: an organization and a focus in, practice challenges out.</figcaption>
+          </figure>
+          <ol class="m-points">
+            <li><span><strong>Name the company.</strong> The only input.</span></li>
+            <li><span><strong>Five candidate exercises.</strong> Each a concrete decision that takes ten to fifteen
+              minutes. Participants pick one.</span></li>
+            <li><span><strong>Frame.</strong> Three short questions: who it is for, what matters most, which limits
+              apply. Then a summary to confirm.</span></li>
+            <li><span><strong>Explore and refine.</strong> Five clearly different ideas; pick two, name a pro and a con
+              for each, and run another round if needed.</span></li>
+            <li><span><strong>Commit.</strong> One final choice, tied back to the frame, and a first small step to test
+              it. A full cycle in a quarter of an hour.</span></li>
+          </ol>
+        </section>
+
+        <section class="m-section" id="maturity">
+          <p class="m-label">Organizational level</p>
+          <h2>A maturity model that measures authorship, not AI usage</h2>
+          <p>Five levels, refined over more than ten executive training sessions. Across a business college faculty, a
+            group of marketing executives and 47 leaders from a Nordic supermarket chain, people placed themselves
+            mostly at level 1 or 2. No group reported level 4.</p>
+          <ol class="m-levels" reversed>
+            <li><span class="m-level-number">4</span><div><h3>Transformative</h3><p class="m-label">Human–AI symbiosis</p>
+              <p>Teams refine not only outputs but the collaboration itself. Metrics, governance and incentives
+                reinforce hybrid authorship.</p></div></li>
+            <li><span class="m-level-number">3</span><div><h3>Operationalized</h3><p class="m-label">Integrated co-creation</p>
+              <p>AI is built into workflows and FERC cycles are explicit and repeatable. Pride shifts from producing
+                output to exercising strategic judgment.</p></div></li>
+            <li><span class="m-level-number">2</span><div><h3>Emerging</h3><p class="m-label">Exploratory learning</p>
+              <p>Multi-round interaction appears, but framing and evaluation are inconsistent. Good individual practice
+                without a shared method.</p></div></li>
+            <li><span class="m-level-number">1</span><div><h3>Initiating</h3><p class="m-label">Ad hoc use</p>
+              <p>Sporadic, individual use. One-shot prompts dominate, and outputs are accepted or rejected without
+                reframing.</p></div></li>
+            <li><span class="m-level-number">0</span><div><h3>Inactive</h3>
+              <p>AI is absent from workflows, or treated as irrelevant or threatening.</p></div></li>
+          </ol>
+          <p class="m-small">Progression is not only a training problem. Experts share the tacit knowledge that Frame
+            depends on when they can see that their expertise is being developed rather than extracted.</p>
+        </section>
+
+        <section class="m-section" id="research">
+          <p class="m-label">The research behind it</p>
+          <h2>Research behind FERC</h2>
+          <p>Creative work is not one-shot generation. Research on problem construction shows that creators repeatedly
+            reframe the problem itself, and that evaluation reshapes the next search rather than ending it. FERC puts
+            that into practice for human–AI collaboration.</p>
+          <div class="m-cards">
+            <div class="m-card"><p class="m-label">Paper · 2026</p><h3>From framework to interface: FERC-Bot as a
+              metacognitive training system</h3><p>Rindle, Kjeldsen, Berg, Rafner, Kenett, Goecke, Weiss &amp; Sherson.
+              Human and Artificial Rationalities, Paris.</p>
+              <a href="https://www.researchgate.net/publication/415081302" target="_blank" rel="noopener">Read the article</a></div>
+            <div class="m-card"><p class="m-label">Paper · 2026</p><h3>Operationalizing human authorship in AI systems:
+              a design science study of FERC</h3><p>Sherson, Rindle, Kjeldsen, Berg, Kenett &amp; Rafner. Hybrid
+              Human-Artificial Intelligence, IOS Press.</p>
+              <a href="https://doi.org/10.3233/FAIA260554" target="_blank" rel="noopener">Read the article</a></div>
+            <div class="m-card"><p class="m-label">HI Manifesto series</p><h3>The Hybrid Intelligence Manifesto</h3>
+              <p>The framework FERC belongs to: FERC covers the level of single interactions.</p>
+              <a href="{% url 'manifesto' %}">Read the manifesto</a></div>
+          </div>
+          <h3>Twenty researchers, fifteen institutions</h3>
+          <p class="m-small">Jacob F. Sherson, Janet Rafner, Roni Reiter-Palmon, Izabela Lebuda, Matthias Söllner, Yoed
+            Nissan Kenett, Blerim Emruli, Manuel Rindle, Selina Weiss, Benjamin Goecke, Florent Vinchon, Yaoli Mao,
+            Dominik Dellermann, Seyedahmad Rahimi, Janet H. Marler, Andy Nguyen, Jens Christian Bjerring, Steve DiPaola,
+            Frederik Brosbøl Kjeldsen, Mille Clausen Berg.</p>
+        </section>
+
+        <section class="m-section" id="get-involved">
+          <p class="m-label">Get involved</p>
+          <h2>Three ways to work with FERC</h2>
+          <div class="m-cards">
+            <div class="m-card"><h3>Run it with your organization</h3><p>FERC training for leaders and teams:
+              executive sessions, hands-on workshops and the maturity assessment.</p>
+              <a href="https://mgmt.au.dk/center-for-hybrid-intelligence/contact" target="_blank" rel="noopener">Talk to the centre</a></div>
+            <div class="m-card"><h3>Use it in teaching</h3><p>We bring FERC into teaching with educational
+              institutions, so students learn to frame, compare and commit rather than accept the first output.</p>
+              <a href="{% url 'education_manifesto' %}">HI Education Manifesto</a></div>
+            <div class="m-card"><h3>Research with us</h3><p>Test FERC with us in a student setting, and help validate
+              the scoring behind FERC-Bot.</p>
+              <a href="{% url 'research' %}">See the research</a></div>
+          </div>
+        </section>
+      </article>
+    </div>
+
+    <div class="container">
+      {% include 'buttons/tools/tools_series.html' with here='ferc' %}
+    </div>
+  </main>
+
+  {% include 'footer.html' %}
+
+  <script src="{% static 'General/JS/header_transparent.js' %}"></script>
+  <script src="{% static 'General/JS/header_hide.js' %}"></script>
+  <script src="{% static 'General/JS/phone_menu.js' %}"></script>
+  <script src="{% static 'Page 4/JS/coauthors_list.js' %}"></script>
+  <script src="{% static 'Page 4/JS/coauthors_popup.js' %}"></script>
+  <script src="{% static 'Page 1 (main)/JS - Animations/settings.js' %}"></script>
+  <script src="{% static 'Page 1 (main)/JS - Animations/background_lines.js' %}"></script>
+  <script src="{% static 'General/JS/section_lines.js' %}"></script>
+  <script src="{% static 'General/JS/count_up.js' %}"></script>
+  <!-- Marks the part you are reading in the Contents guide (shared with the Manifesto pages) -->
+  <script src="{% static 'Buttons/Manifesto/JS/manifesto_contents.js' %}"></script>
+</body>
+</html>

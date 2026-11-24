@@ -3,7 +3,8 @@ from django.core import signing
 from django.db.models import Max, Min
 from django.shortcuts import render, redirect
 from .forms import ResearchSubmissionForm, SignatureForm, SubscriberForm, UseCaseSubmissionForm
-from .models import FaqCategory, FaqQuestion, PressArticle, Publication, Signature, Subscriber, UseCase
+from .models import (EnvironmentalTool, FaqCategory, FaqQuestion, PressArticle, Publication, Signature, Subscriber,
+                     ToolboxDocument, UseCase)
 from .emails import (send_latest_issue, send_newsletter_welcome_email, send_research_submission_email, send_signed_email,
                      send_use_case_submission_email)
 
@@ -76,6 +77,66 @@ def education_manifesto(request):
     cases = UseCase.objects.filter(kind='educational')
     context = {'cases': cases, 'case_count': cases.count()}
     return render(request, 'buttons/manifesto/Education_Manifesto_bt.html', context)
+
+
+def tools_frameworks(request):
+    """ The Tools & Frameworks page: the five tools and frameworks as cards. All its text is in the template. """
+    return render(request, 'buttons/tools/Tools_Frameworks_bt.html')
+
+
+def ferc(request):
+    """ The FERC Framework page (Frame, Explore, Refine, Commit). All its text is in the template. """
+    return render(request, 'buttons/tools/FERC_bt.html')
+
+
+def four_p_framework(request):
+    """ The 4P Framework page (Projects, Platform, Policies, People). All its text is in the template. """
+    return render(request, 'buttons/tools/4P_Framework_bt.html')
+
+
+def genai_stack(request):
+    """ The GenAI Stack page. All its text is in the template. """
+    return render(request, 'buttons/tools/GenAI_Stack_bt.html')
+
+
+def environmental_toolbox(request):
+    """ The GenAI Environmental Toolbox: the tools, guidelines and further reading come from the database.
+        Like on the Use Cases page, the filter buttons add something to the address (a "query string"):
+        ?type=calc shows only one kind of tool, ?for=res only the tools for one group of people. Both can be used together. """
+    chosen_type = request.GET.get('type', '')        # e.g. "calc", or "" for all kinds
+    chosen_for = request.GET.get('for', '')          # e.g. "res", or "" for everyone
+    all_tools = EnvironmentalTool.objects.all()
+    tools = all_tools
+    if chosen_type:
+        tools = tools.filter(kind=chosen_type)
+    if chosen_for:
+        tools = tools.filter(audiences__contains=chosen_for)   # audiences is e.g. "dev res", so "contains" finds "res"
+
+    # The filter buttons, each with how many tools it has (counted over all the tools)
+    type_filters = [{'code': code, 'label': label, 'count': all_tools.filter(kind=code).count()}
+                    for code, label in EnvironmentalTool.KINDS]
+    for_filters = [{'code': code, 'label': label, 'count': all_tools.filter(audiences__contains=code).count()}
+                   for code, label in EnvironmentalTool.AUDIENCES]
+    documents = ToolboxDocument.objects.all()
+
+    context = {
+        'tools': tools,
+        'tool_count': all_tools.count(),
+        'shown_count': tools.count(),
+        'chosen_type': chosen_type,
+        'chosen_for': chosen_for,
+        'type_filters': type_filters,
+        'for_filters': for_filters,
+        'guidelines': documents.filter(kind='guideline'),
+        'readings': documents.filter(kind='reading'),
+        'contact_email': settings.CONTACT_EMAIL,
+    }
+    return render(request, 'buttons/tools/Environmental_Toolbox_bt.html', context)
+
+
+def design_playbook(request):
+    """ The HI Design Playbook page. All its text is in the template. """
+    return render(request, 'buttons/tools/HI_Design_Playbook_bt.html')
 
 
 def faq(request):

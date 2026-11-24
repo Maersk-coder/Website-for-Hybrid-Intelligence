@@ -55,6 +55,14 @@ hi_website/
     │   │   │   ├── ECON_Manifesto_bt.html       ECON Manifesto: The Economics of HI (/manifesto/economics/)
     │   │   │   ├── Education_Manifesto_bt.html  Education Manifesto (/manifesto/education/), with the Educational use cases
     │   │   │   └── manifesto_series.html        The three pages as cards, at the end of each of them
+    │   │   ├── tools/               The pages in the Tools & Frameworks dropdown:
+    │   │   │   ├── Tools_Frameworks_bt.html       All five as cards (/tools-frameworks/)
+    │   │   │   ├── FERC_bt.html                   The FERC Framework (/tools-frameworks/ferc/)
+    │   │   │   ├── 4P_Framework_bt.html           4P Framework (/tools-frameworks/4p-framework/)
+    │   │   │   ├── GenAI_Stack_bt.html            GenAI Stack (/tools-frameworks/genai-stack/)
+    │   │   │   ├── Environmental_Toolbox_bt.html  The environmental toolbox, from the database, with filters
+    │   │   │   ├── HI_Design_Playbook_bt.html     HI Design Playbook with its ten patterns (/tools-frameworks/design-playbook/)
+    │   │   │   └── tools_series.html              The five as cards (the overview page, and the end of each tool page)
     │   │   ├── FAQ_bt.html          The FAQ page (/faq/): 80 questions in 8 categories, from the database
     │   │   ├── Press_bt.html        The Press page (/press/): the news stories as cards, from the database
     │   │   ├── Research_bt.html     The Research page (/research/): the publications, from the database
@@ -75,7 +83,8 @@ hi_website/
     │   └── Buttons/           The pages opened from a menu button (FAQ, Press, Research, Use Cases, Manifesto):
     │       ├── CSS/               faq.css, press.css, research.css, use_cases.css
     │       ├── JS/                faq_contents.js (marks the current theme in the FAQ guide)
-    │       └── Manifesto/         The three Manifesto pages: CSS/manifesto.css and JS/manifesto_contents.js (the Contents guide)
+    │       ├── Manifesto/         The three Manifesto pages: CSS/manifesto.css and JS/manifesto_contents.js (the Contents guide)
+    │       └── Tools/             The Tools & Frameworks pages: CSS/tools.css (they also use the Manifesto styles and script)
     ├── views.py           The functions that answer a visit: home, sign and newsletter (GET shows the form, POST saves it), thanks
     ├── urls.py            Which address goes to which function in views.py: /, /sign/, /newsletter/, /thanks/
     ├── forms.py           The forms visitors fill in, built from the tables (SignatureForm, SubscriberForm)
@@ -85,9 +94,11 @@ hi_website/
     ├── management/commands/import_press.py      Loads the press stories and pictures: python manage.py import_press
     ├── management/commands/import_research.py   Loads the publications from files/research.json: python manage.py import_research
     ├── management/commands/import_use_cases.py  Loads the use cases and pictures: python manage.py import_use_cases
+    ├── management/commands/import_tools_images.py   Copies the Tools & Frameworks pictures: python manage.py import_tools_images
+    ├── management/commands/import_environmental_toolbox.py  Loads the toolbox's tools and documents: python manage.py import_environmental_toolbox
     ├── management/commands/import_manifesto_images.py  Copies the Manifesto pages' pictures: python manage.py import_manifesto_images
     ├── files/             The documents the emails send (the manifesto PDF). Not on GitHub: see files/README.md
-    ├── models.py          The database tables, written as Python classes: Signature, Subscriber, Newsletter, FaqCategory, FaqQuestion, PressArticle, Publication, ResearchSubmission, UseCase and UseCaseSubmission
+    ├── models.py          The database tables, written as Python classes: Signature, Subscriber, Newsletter, FaqCategory, FaqQuestion, PressArticle, Publication, ResearchSubmission, UseCase, UseCaseSubmission, EnvironmentalTool and ToolboxDocument
     ├── admin.py           Which tables can be seen and edited at /admin
     ├── migrations/        Made by Django: the steps that build the tables in the database
     ├── apps.py            The app's name. Made by Django
@@ -137,6 +148,28 @@ its look at the end of `General/CSS/header.css` (and `phone_menu.css`).
   `front_page/files/` and run `python manage.py import_manifesto_images`: it copies them into `media/manifesto/`.
 - **The full papers:** the main Manifesto PDF is emailed to people who sign; the ECON and Education papers link to
   the PDFs on hi-infinity.ai.
+
+## The Tools & Frameworks pages (the second dropdown)
+
+Works like the Manifesto dropdown: point at **Tools & Frameworks** for the panel with five pages; clicking the word
+itself opens the overview page with all five as cards.
+
+| Page | Address | From the database |
+|---|---|---|
+| All tools & frameworks | /tools-frameworks/ | nothing |
+| The FERC Framework | /tools-frameworks/ferc/ | nothing |
+| 4P Framework | /tools-frameworks/4p-framework/ | nothing |
+| GenAI Stack | /tools-frameworks/genai-stack/ | nothing |
+| GenAI Environmental Toolbox | /tools-frameworks/environmental-toolbox/ | The 27 tools (`EnvironmentalTool`), 21 guidelines and 7 readings (`ToolboxDocument`) |
+| HI Design Playbook | /tools-frameworks/design-playbook/ | nothing |
+
+- **The text** (from hi-infinity.ai) is written in the templates in `templates/buttons/tools/`, like the Manifesto pages.
+  Interactive parts of the original pages (videos, the live FERC-Bot score, click-through steps) became plain cards.
+- **The Environmental toolbox** has two rows of filter buttons that work together: `?for=res` (who you are) and
+  `?type=calc` (what kind of tool), read with `request.GET.get(...)` in `environmental_toolbox()`. The tools are
+  grouped by kind with Django's `{% regroup %}` tag. Add or change tools in the admin site → **Environmental tools**.
+- **First time on a computer:** put `environmental_toolbox.json` and the folder `tools_images/` in `front_page/files/`,
+  then run `python manage.py import_environmental_toolbox` and `python manage.py import_tools_images`.
 
 ## The Use Cases page
 
@@ -240,6 +273,8 @@ All typed in the Anaconda Prompt, inside this folder:
 | `python manage.py makemigrations` | After changing `models.py`: prepares the change for the database |
 | `python manage.py migrate` | Carries the prepared changes out in the database (`db.sqlite3`) |
 | `python manage.py createsuperuser` | Makes an admin account for http://127.0.0.1:8001/admin |
+| `python manage.py import_environmental_toolbox` | Loads the Environmental toolbox's tools, guidelines and readings from `front_page/files/environmental_toolbox.json` (replaces the current ones) |
+| `python manage.py import_tools_images` | Copies the Tools & Frameworks pictures from `front_page/files/tools_images/` into `media/tools/` |
 | `python manage.py import_manifesto_images` | Copies the Manifesto pages' pictures from `front_page/files/manifesto_images/` into `media/manifesto/` |
 | `python manage.py import_use_cases` | Loads the use cases and pictures from `front_page/files/` (replaces the current ones) |
 | `python manage.py import_research` | Loads the research publications from `front_page/files/research.json` (replaces the current ones) |

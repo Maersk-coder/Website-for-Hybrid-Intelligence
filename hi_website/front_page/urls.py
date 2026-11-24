@@ -14,6 +14,13 @@ urlpatterns = [
     path('manifesto/', views.manifesto, name='manifesto'),
     path('manifesto/economics/', views.econ_manifesto, name='econ_manifesto'),
     path('manifesto/education/', views.education_manifesto, name='education_manifesto'),
+    # The pages in the Tools & Frameworks menu (the second dropdown in header.html)
+    path('tools-frameworks/', views.tools_frameworks, name='tools_frameworks'),
+    path('tools-frameworks/ferc/', views.ferc, name='ferc'),
+    path('tools-frameworks/4p-framework/', views.four_p_framework, name='four_p_framework'),
+    path('tools-frameworks/genai-stack/', views.genai_stack, name='genai_stack'),
+    path('tools-frameworks/environmental-toolbox/', views.environmental_toolbox, name='environmental_toolbox'),
+    path('tools-frameworks/design-playbook/', views.design_playbook, name='design_playbook'),
     path('research/', views.research, name='research'),                    # the Research page (publications)
     path('research/share/', views.share_research, name='share_research'),  # the "Share your research" form
     path('use-cases/', views.use_cases, name='use_cases'),                  # the Use Cases page

@@ -1,0 +1,78 @@
+{% load static %}
+{% comment %}
+  The five tools and frameworks as cards with a picture and a short text.
+  The overview page (Tools_Frameworks_bt.html) shows them as its main content:
+    {% include 'buttons/tools/tools_series.html' %}
+  and every tool page shows them at its end, with "here" saying which page you are on (that card gets "You are here"):
+    {% include 'buttons/tools/tools_series.html' with here='ferc' %}
+  The pictures are in media/tools/ (copy them there with:  python manage.py import_tools_images).
+{% endcomment %}
+<section class="series" aria-labelledby="tools-series-title">
+  {% if here %}
+    <p class="m-label">Keep exploring</p>
+    <h2 id="tools-series-title">Tools &amp; Frameworks</h2>
+  {% else %}
+    <h2 id="tools-series-title" class="visually-hidden">All tools and frameworks</h2>
+  {% endif %}
+  <ul class="series-list">
+    <li>
+      <a href="{% url 'ferc' %}">
+        <div class="series-picture">
+          <img src="{% get_media_prefix %}tools/card_ferc.jpg" alt="" loading="lazy">
+          {% if here == 'ferc' %}<span class="series-here">You are here</span>{% endif %}
+        </div>
+        <p class="series-name">Framework · Human–AI interaction</p>
+        <h3>The FERC Framework</h3>
+        <p class="series-text">Frame, Explore, Refine, Commit: four phases that keep human authorship in every round
+          of working with generative AI.</p>
+      </a>
+    </li>
+    <li>
+      <a href="{% url 'four_p_framework' %}">
+        <div class="series-picture">
+          <img src="{% get_media_prefix %}tools/card_4p.jpg" alt="" loading="lazy">
+          {% if here == '4p' %}<span class="series-here">You are here</span>{% endif %}
+        </div>
+        <p class="series-name">Framework · Organizations</p>
+        <h3>4P Framework</h3>
+        <p class="series-text">A maturity model for AI transformation across Projects, Platform, Policies and
+          People.</p>
+      </a>
+    </li>
+    <li>
+      <a href="{% url 'genai_stack' %}">
+        <div class="series-picture">
+          <img src="{% get_media_prefix %}tools/card_genai_stack.jpg" alt="" loading="lazy">
+          {% if here == 'stack' %}<span class="series-here">You are here</span>{% endif %}
+        </div>
+        <p class="series-name">Infrastructure</p>
+        <h3>GenAI Stack</h3>
+        <p class="series-text">An open and sovereign foundation for generative AI: all leading models, one
+          interface, pay only for usage.</p>
+      </a>
+    </li>
+    <li>
+      <a href="{% url 'environmental_toolbox' %}">
+        <div class="series-picture">
+          <img src="{% get_media_prefix %}tools/card_environmental.jpg" alt="" loading="lazy">
+          {% if here == 'environment' %}<span class="series-here">You are here</span>{% endif %}
+        </div>
+        <p class="series-name">Toolbox · Climate</p>
+        <h3>GenAI environmental impact toolbox</h3>
+        <p class="series-text">Every prompt has a price: 27 tools for measuring the energy use and carbon footprint
+          of generative AI.</p>
+      </a>
+    </li>
+    <li>
+      <a href="{% url 'design_playbook' %}">
+        <div class="series-picture">
+          <img src="{% get_media_prefix %}tools/card_playbook.jpg" alt="" loading="lazy">
+          {% if here == 'playbook' %}<span class="series-here">You are here</span>{% endif %}
+        </div>
+        <p class="series-name">Design · Interfaces</p>
+        <h3>HI Design Playbook</h3>
+        <p class="series-text">Ten design patterns for interfaces where the human learns more than the system.</p>
+      </a>
+    </li>
+  </ul>
+</section>

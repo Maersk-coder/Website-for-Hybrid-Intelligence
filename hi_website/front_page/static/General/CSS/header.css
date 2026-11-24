@@ -108,3 +108,12 @@
 .dropdown-item strong { display: block; font-size: 15px; font-weight: 500; }
 .dropdown-text { display: block; margin-top: 2px; font-size: 13px; font-weight: 300; color: rgba(10, 0, 51, 0.65); }
 .main-nav .dropdown-item:hover { opacity: 1; background: var(--grey-bg); }   /* instant, no fade */
+/* The "See all ..." link at the bottom of a dropdown panel (Tools & Frameworks) */
+.main-nav .dropdown-all {
+  display: block;
+  margin-top: 8px;
+  padding: 12px;
+  border-top: 1px solid rgba(10, 0, 51, 0.08);
+  font-size: 13px; font-weight: 500; color: var(--indigo);
+}
+.main-nav .dropdown-all:hover { opacity: 1; text-decoration: underline; }
