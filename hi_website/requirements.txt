@@ -1,0 +1,4 @@
+# The Python packages the website needs. Online, install them with:  pip install --user -r requirements.txt
+Django==6.1.2
+python-dotenv==1.2.2
+Pillow==13.0.0

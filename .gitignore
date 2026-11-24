@@ -9,3 +9,6 @@ Thumbs.db
 
 # Editor settings
 .vscode/
+
+# The package for uploading the website to PythonAnywhere (it contains the database and the pictures)
+upload_to_pythonanywhere.zip

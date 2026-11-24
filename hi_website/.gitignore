@@ -21,3 +21,6 @@ sent_emails/
 
 # Uploaded files (e.g. the press stories' pictures): they belong to the newspapers, so they are not uploaded.
 media/
+
+# Made online by "python manage.py collectstatic": copies of all the CSS/JS/images, not needed on GitHub
+staticfiles/

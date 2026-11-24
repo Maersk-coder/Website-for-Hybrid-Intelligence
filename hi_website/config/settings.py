@@ -23,16 +23,28 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 load_dotenv(BASE_DIR / '.env')
 
 
-# Quick-start development settings - unsuitable for production
+# On your own computer and online, the same file is used. The differences come from .env:
+#   - on your computer, .env doesn't set these three, so the safe-for-testing values below are used;
+#   - online (PythonAnywhere), .env sets them (see .env.example and DEPLOYMENT.md).
 # See https://docs.djangoproject.com/en/6.1/howto/deployment/checklist/
 
-# SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = 'django-insecure-7da)$jwqyy67dgdm_^*l3)%@2i(c64i^1_xa$!q@)k+xt-4*-b'
+# The secret key signs things like the unsubscribe links. Online it must be a different, private one.
+SECRET_KEY = os.getenv('SECRET_KEY', 'django-insecure-7da)$jwqyy67dgdm_^*l3)%@2i(c64i^1_xa$!q@)k+xt-4*-b')
 
-# SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = True
+# Debug mode shows detailed error pages and serves the pictures itself: handy while building,
+# but unsafe online. Online, .env says DEBUG=False.
+DEBUG = os.getenv('DEBUG', 'True') == 'True'
 
-ALLOWED_HOSTS = []
+# The web addresses this website answers to, e.g. "yourname.pythonanywhere.com" online (comma-separated in .env)
+ALLOWED_HOSTS = os.getenv('ALLOWED_HOSTS', '127.0.0.1,localhost').split(',')
+
+# Online the site runs on https://..., and Django only accepts forms sent from addresses it trusts
+CSRF_TRUSTED_ORIGINS = [f'https://{host}' for host in ALLOWED_HOSTS if host not in ('127.0.0.1', 'localhost')]
+
+if not DEBUG:
+    # Online only: send the login and form cookies over https only
+    SESSION_COOKIE_SECURE = True
+    CSRF_COOKIE_SECURE = True
 
 
 # Application definition
@@ -123,6 +135,14 @@ USE_TZ = True
 # https://docs.djangoproject.com/en/6.1/howto/static-files/
 
 STATIC_URL = 'static/'
+
+# Online, "python manage.py collectstatic" copies ALL the CSS, JavaScript and images into this one folder,
+# and the web server sends them from there. (On your own computer it isn't used.)
+STATIC_ROOT = BASE_DIR / 'staticfiles'
+
+# The chatbot's address (api.py). It only runs on your own computer, so online .env sets CHATBOT_URL to
+# nothing, and Page 3 shows a short message instead of the chat panel.
+CHATBOT_URL = os.getenv('CHATBOT_URL', 'http://127.0.0.1:8000')
 
 
 # Email

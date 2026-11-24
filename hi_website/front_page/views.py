@@ -14,7 +14,11 @@ def home(request):
     """ The front page of the website. The card on Page 1 ("Featured use case") shows the Iconic use cases,
         one after the other, in step with the animation (Page 1 (main)/JS - Animations/featured_case.js). """
     featured = list(UseCase.objects.filter(kind='iconic').values('organisation', 'title'))   # a list of {organisation, title}
-    context = {'featured_cases': featured, 'first_case': featured[0] if featured else None}
+    context = {
+        'featured_cases': featured,
+        'first_case': featured[0] if featured else None,
+        'chatbot_url': settings.CHATBOT_URL,   # empty online: then Page 3 shows a message instead of the chat panel
+    }
     return render(request, 'Front_Page.html', context)
 
 
