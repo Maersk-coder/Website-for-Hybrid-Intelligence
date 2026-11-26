@@ -2,7 +2,19 @@
 
 A website about **Hybrid Intelligence**: combining human creativity, ethics and contextual understanding with AI's scalability and efficiency.
 
-> Work in progress. The site is built one section ("box") at a time, and some buttons are placeholders for now.
+## See it online
+
+**https://thomasmaersk.pythonanywhere.com**
+
+Nothing needs to be installed: open the link in any browser, on a computer or a phone.
+
+- **The front page** has four sections: an animated introduction, the four levels of Hybrid Intelligence, a chatbot, and a newsletter sign-up.
+- **The menu** opens the Manifesto pages (with a form to sign it), Tools & Frameworks, Research, Use Cases, Press and FAQ.
+- **The chatbot** is the one part that isn't online. Its AI model runs on my own computer (see [Chatbot/README.md](Chatbot/README.md)), so online, Page 3 shows a short note instead.
+- **The forms work online:** signing the Manifesto saves the signature and emails the Manifesto PDF to the signer.
+
+The site runs on [PythonAnywhere](https://www.pythonanywhere.com) over a secure connection (HTTPS).
+How it was published: [hi_website/PUBLISHING.md](hi_website/PUBLISHING.md).
 
 ## The two parts
 
@@ -111,5 +123,4 @@ isn't uploaded either, because it will hold people's names and email addresses.
 
 ## Plans
 
-- "Sign the Manifesto" and "Sign up for newsletter" save to the database (being built in `hi_website/`)
-- Putting it online: [Chatbot/DEPLOYMENT.md](Chatbot/DEPLOYMENT.md)
+- Putting the chatbot online too: the options are in [Chatbot/DEPLOYMENT.md](Chatbot/DEPLOYMENT.md)
