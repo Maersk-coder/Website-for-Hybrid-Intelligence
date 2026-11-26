@@ -108,7 +108,8 @@ the chatbot, or the test emails. Inside, everything is in one folder: `hybrid_in
 
 ## Afterwards
 
-- **Every 3 months:** log in, tab *Web*, click *Run until 3 months from today* (PythonAnywhere emails a reminder).
+- **Every month:** log in, tab *Web*, click *Run until 1 month from today* (PythonAnywhere emails a reminder a week
+  before). Otherwise the site is switched off on the date shown under *Best before date*.
 - **The admin site** is at https://USERNAME.pythonanywhere.com/admin/, with the same login as on your computer.
   Signatures and subscribers made online are saved online, not on your computer.
 - **Something wrong?** Tab *Web* → *Error log* (the newest lines are at the bottom).
